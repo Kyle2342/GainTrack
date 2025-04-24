@@ -26,25 +26,35 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
     var weight by mutableStateOf("")
     var workoutId by mutableStateOf<Int?>(null)
 
+    // Selected workout by suer
+    var workout by mutableStateOf<Workout?>(null)
+
     // Error message
     var errorMessage by mutableStateOf<String?>(null)
 
+    // Recent Exercises added
     var recentExercises by mutableStateOf<List<Exercise>>(emptyList())
+
+    // Exercise edit request
     var exerciseBeingEdited by mutableStateOf<Exercise?>(null)
 
-
-    var workout by mutableStateOf<Workout?>(null)
+    // Displays workouts in lazy row
     var workouts by mutableStateOf<List<Workout>>(emptyList())
 
-
+    // Loading
     var isLoading by mutableStateOf(false)
 
-
-    init{
+    init {
         viewModelScope.launch {
             isLoading = true
-            workouts = db.workoutDao().getWorkoutsByUserId(currentUserId)
-            isLoading = false
+
+            // Collect updates from the database using a Flow
+            // This will automatically trigger when the DB changes
+            db.workoutDao().getWorkoutsByUserId(currentUserId)
+                .collect { workoutList ->
+                    workouts = workoutList
+                    isLoading = false
+                }
         }
     }
 
@@ -63,8 +73,6 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
     fun onClick(selectedWorkout: Workout) {
         workout = selectedWorkout
     }
-
-
 
 
     fun validateInputs(): Boolean {
@@ -119,22 +127,18 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
     }
 
 
-
-    fun isWorkoutSelected(workoutId: Int): Boolean {
-        return workout?.id == workoutId
+    fun isWorkoutSelected(workout: Workout): Boolean {
+        return this.workout?.id == workout.id
     }
-
-
-
 
 
     fun addExercise() {
         val newExercise = Exercise(
-            name        = name,
-            sets        = sets.toInt(),
-            reps        = reps.toInt(),
-            weight      = weight.toInt(),
-            workoutId   = workout!!.id,
+            name = name,
+            sets = sets.toInt(),
+            reps = reps.toInt(),
+            weight = weight.toInt(),
+            workoutId = workout!!.id,
         )
         viewModelScope.launch {
             isLoading = true
@@ -151,6 +155,7 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             isLoading = true
             db.exerciseDao().delete(exercise)
+            recentExercises = recentExercises.filter { it.id != exercise.id }
             isLoading = false
         }
     }
@@ -177,22 +182,20 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
 
 
     // Dialog Dismiss
-    fun onDismiss(){
+    fun onDismiss() {
         exerciseBeingEdited = null
     }
 
     // Dialog save
-    fun onSave(updatedExercise: Exercise){
+    fun onSave(updatedExercise: Exercise) {
         updateExercise(updatedExercise)
         exerciseBeingEdited = null
     }
 
 
-    suspend fun getWorkoutDateById(id: Int): String? =
-        db.workoutDao().getDateById(id)
-
-
-
-
-
+    suspend fun workoutIDToDate(id: Int): String {
+        return db.workoutDao().getDateById(id)
+    }
 }
+
+

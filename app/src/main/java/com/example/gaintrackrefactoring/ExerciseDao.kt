@@ -13,12 +13,15 @@ interface ExerciseDao {
     @Insert
     suspend fun insert(exercise: Exercise): Long
 
-    // Get all exercises that belong to workouts of a specific user
+    // Get all exercises that belong to particular workouts of a specific user
     @Query("""
-        SELECT * FROM exercises WHERE workoutId IN 
-        (SELECT id FROM workouts WHERE userId = :userId)
-    """)
-    suspend fun getExercisesForUser(userId: Int): List<Exercise>
+    SELECT * FROM exercises 
+    WHERE workoutId = :workoutId 
+      AND workoutId IN (
+          SELECT id FROM workouts WHERE userId = :userId
+      )
+""")
+    suspend fun getExercisesForUserWorkout(workoutId: Int, userId: Int): List<Exercise>
 
     // Update an existing exercise
     @Update

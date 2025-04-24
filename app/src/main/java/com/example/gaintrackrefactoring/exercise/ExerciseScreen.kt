@@ -20,6 +20,7 @@ fun ExerciseScreen(
         .fillMaxSize()
         .padding(16.dp)
     ) {
+
         Box(
             modifier = Modifier
                 .fillMaxWidth(),
@@ -29,6 +30,7 @@ fun ExerciseScreen(
         }
 
         Spacer(modifier = Modifier.height(8.dp))
+
         OutlinedTextField(
             value = viewModel.name,
             onValueChange = { viewModel.name = it },
@@ -57,8 +59,15 @@ fun ExerciseScreen(
             )
         }
 
+        Spacer(modifier = Modifier.height(12.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(),
+            contentAlignment = Alignment.Center
+        ) {
+            Text("Select Workout", style = MaterialTheme.typography.titleMedium)
+        }
 
-        Text("Select Workout", style = MaterialTheme.typography.titleMedium)
         if (viewModel.workouts.isEmpty()) {
             Text(
                 text = "No workouts found. Please create a workout before adding exercises.",
@@ -71,14 +80,14 @@ fun ExerciseScreen(
                     WorkoutSelectedCard(
                         workout = workout,
                         onClick = viewModel::onClick,
-                        isSelected = viewModel::isWorkoutSelected
+                        isWorkoutSelected = viewModel::isWorkoutSelected
                     )
                 }
             }
         }
 
-
         Spacer(modifier = Modifier.height(12.dp))
+
 
         Button(onClick = {
             if (viewModel.validateInputs()) {
@@ -91,6 +100,7 @@ fun ExerciseScreen(
 
 
         viewModel.errorMessage?.let {
+            Spacer(modifier = Modifier.height(12.dp))
             Text("Error: $it", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.error)
         }
 
@@ -98,13 +108,14 @@ fun ExerciseScreen(
         Spacer(modifier = Modifier.height(16.dp))
         Text("Your Recent Exercises", style = MaterialTheme.typography.headlineSmall)
 
+
         LazyColumn {
             items(viewModel.recentExercises) { exercise ->
                 ExerciseCard(
                     exercise = exercise,
                     onDelete = viewModel::deleteExercise,
                     onEdit = viewModel::onEdit,
-                    workoutIDToDate = viewModel::workoutIDToDate
+                    workoutIDToDate = { id -> viewModel.workoutIDToDate(id) }
                 )
             }
         }

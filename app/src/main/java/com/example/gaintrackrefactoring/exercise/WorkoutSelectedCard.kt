@@ -14,12 +14,12 @@ import com.example.gaintrackrefactoring.Workout
 fun WorkoutSelectedCard(
     workout: Workout,
     onClick: (Workout) -> Unit,
-    isSelected: (Int) -> Boolean
+    isWorkoutSelected: (Workout) -> Boolean
 ) {
     Card(
         shape = RoundedCornerShape(5.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isSelected(workout.id)) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
+            containerColor = if (isWorkoutSelected(workout)) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
         ),
         modifier = Modifier
             .padding(horizontal = 16.dp, vertical = 5.dp)

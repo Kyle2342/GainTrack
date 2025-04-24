@@ -70,6 +70,7 @@ fun WorkoutSummaryCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .clickable { /* Future action */ }
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween

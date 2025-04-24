@@ -32,13 +32,6 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
     var errorMessage by mutableStateOf<String?>(null)
     var isLoading by mutableStateOf(false)
 
-    init {
-        viewModelScope.launch {
-            isLoading = true
-            recentWorkouts = db.workoutDao().getWorkoutsByUserId(currentUserId)
-            isLoading = false
-        }
-    }
 
     fun clearInputs() {
         date = ""

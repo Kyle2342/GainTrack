@@ -16,9 +16,14 @@ fun ExerciseCard(
     exercise: Exercise,
     onDelete: (Exercise) -> Unit,
     onEdit: (Exercise) -> Unit,
-    workoutIDToDate: (Exercise) -> String
+    workoutIDToDate: suspend (Int) -> String  // <- suspend function
 ) {
     var showDialog by remember { mutableStateOf(false) }
+    var date by remember { mutableStateOf("Loading...") }
+
+    LaunchedEffect(exercise.workoutId) {
+        date = workoutIDToDate(exercise.workoutId)
+    }
 
     if (showDialog) {
         AlertDialog(
@@ -57,6 +62,7 @@ fun ExerciseCard(
         modifier = Modifier
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .fillMaxWidth()
+            .clickable { /* Future action */ }
     ) {
         Row(
             modifier = Modifier
@@ -66,6 +72,7 @@ fun ExerciseCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
+            // Left side: Exercise info
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = exercise.name,
@@ -73,7 +80,7 @@ fun ExerciseCard(
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "Date: ${workoutIDToDate(exercise)}",
+                    text = "Date: $date",
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp)
                 )
                 Spacer(modifier = Modifier.height(4.dp))
@@ -82,7 +89,7 @@ fun ExerciseCard(
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.sp)
                 )
             }
-
+            // Right side: Buttons
             Row {
                 Button(
                     onClick = { onEdit(exercise) },

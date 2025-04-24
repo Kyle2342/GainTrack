@@ -16,6 +16,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.gaintrackrefactoring.nav.AppNavGraph
 import com.example.gaintrackrefactoring.ui.theme.GaintrackrefactoringTheme
 
+//agp = "8.6.0"
+//coreKtx = "1.16.0"
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

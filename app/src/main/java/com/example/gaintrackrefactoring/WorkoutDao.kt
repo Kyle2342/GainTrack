@@ -5,6 +5,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface WorkoutDao {
@@ -15,7 +16,7 @@ interface WorkoutDao {
 
     // Get all workouts for a given user
     @Query("SELECT * FROM workouts WHERE userId = :userId")
-    suspend fun getWorkoutsByUserId(userId: Int): List<Workout>
+    fun getWorkoutsByUserId(userId: Int): Flow<List<Workout>>
 
     // Update a workout
     @Update
@@ -25,8 +26,8 @@ interface WorkoutDao {
     @Delete
     suspend fun delete(workout: Workout)
 
-    // Return just the date string (or null if no such row)
+    // Return just the date string
     @Query("SELECT date FROM workouts WHERE id = :id")
-    suspend fun getDateById(id: Int): String?
+    suspend fun getDateById(id: Int): String
 
 }
