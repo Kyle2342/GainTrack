@@ -1,0 +1,33 @@
+package com.example.gaintrackrefactoring
+
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+
+@Dao
+interface ExerciseDao {
+
+    // Insert a new exercise and return its generated ID
+    @Insert
+    suspend fun insert(exercise: Exercise): Long
+
+    // Get all exercises that belong to workouts of a specific user
+    @Query("""
+        SELECT * FROM exercises WHERE workoutId IN 
+        (SELECT id FROM workouts WHERE userId = :userId)
+    """)
+    suspend fun getExercisesForUser(userId: Int): List<Exercise>
+
+    // Update an existing exercise
+    @Update
+    suspend fun update(exercise: Exercise)
+
+    // Delete an exercise
+    @Delete
+    suspend fun delete(exercise: Exercise)
+}
+
+
+
