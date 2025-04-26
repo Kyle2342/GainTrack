@@ -1,13 +1,17 @@
 package com.example.gaintrackrefactoring.exercise
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.gaintrackrefactoring.Workout
 
 @Composable
@@ -16,20 +20,35 @@ fun WorkoutSelectedCard(
     onClick: (Workout) -> Unit,
     isWorkoutSelected: (Workout) -> Boolean
 ) {
-    Card(
-        shape = RoundedCornerShape(5.dp),
+    ElevatedCard(
+        shape = RoundedCornerShape(16.dp),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isWorkoutSelected(workout)) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
+            containerColor = if (isWorkoutSelected(workout)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface
         ),
         modifier = Modifier
-            .padding(horizontal = 16.dp, vertical = 5.dp)
+            .padding(horizontal = 16.dp)
             .fillMaxWidth()
             .clickable { onClick(workout) }
     ) {
-        Text(
-            text = workout.date,
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(8.dp)
-        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = workout.date,
+                fontSize = 20.sp,
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = workout.targetMuscle,
+                fontSize = 16.sp,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+
     }
 }

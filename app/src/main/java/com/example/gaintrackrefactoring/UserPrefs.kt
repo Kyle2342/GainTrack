@@ -23,6 +23,7 @@ object UserPrefs {
     fun getUserId(context: Context): Int {
         val id = prefs(context)
             .getInt(KEY_USER_ID, -1)
+            //        UserPrefs.clearUserId(context)
         return id
     }
 

@@ -16,6 +16,8 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import com.example.gaintrackrefactoring.MainActivity
 import com.example.gaintrackrefactoring.exercise.ExerciseScreen
 import com.example.gaintrackrefactoring.exercise.ExerciseViewModel
+import com.example.gaintrackrefactoring.log.LogScreen
+import com.example.gaintrackrefactoring.log.LogViewModel
 
 @OptIn(ExperimentalComposeUiApi::class)
 @ExperimentalFoundationApi
@@ -31,35 +33,34 @@ fun GainTrackNavGraph(
     ) {
         composable<Workout> {
             val context = LocalContext.current
-            val workoutViewModel: WorkoutViewModel = viewModel(
-                viewModelStoreOwner = context as ComponentActivity
-            )
+            val workoutViewModel: WorkoutViewModel = viewModel(viewModelStoreOwner = context as ComponentActivity)
             WorkoutScreen(workoutViewModel)
         }
 
         composable<Exercise> {
             val context = LocalContext.current
-            val exerciseViewModel: ExerciseViewModel = viewModel(
-                viewModelStoreOwner = context as ComponentActivity
-            )
+            val exerciseViewModel: ExerciseViewModel = viewModel(viewModelStoreOwner = context as ComponentActivity)
             ExerciseScreen(exerciseViewModel)
         }
-        /*
-composable<Log> {
-    val vm: LogViewModel = viewModel()
-    LogScreen(vm)
-}
-composable<Settings> {
-    val context = LocalContext.current
-    val vm = SettingsViewModel(context)
-    SettingsScreen(vm, onLogout = {
-        UserPrefs.clear(context)
-        navController.navigate(Auth) {
-            popUpTo(Settings) { inclusive = true }
+
+        composable<Log> {
+            val context = LocalContext.current
+            val logViewModel: LogViewModel = viewModel(viewModelStoreOwner = context as ComponentActivity)
+            LogScreen(logViewModel)
         }
-    })
+
+        /*
+composable<Settings> {
+val context = LocalContext.current
+val vm = SettingsViewModel(context)
+SettingsScreen(vm, onLogout = {
+UserPrefs.clear(context)
+navController.navigate(Auth) {
+    popUpTo(Settings) { inclusive = true }
+}
+})
 }
 
- */
+*/
     }
 }

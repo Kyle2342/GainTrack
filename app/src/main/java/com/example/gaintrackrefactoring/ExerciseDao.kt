@@ -5,6 +5,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ExerciseDao {
@@ -21,7 +22,7 @@ interface ExerciseDao {
           SELECT id FROM workouts WHERE userId = :userId
       )
 """)
-    suspend fun getExercisesForUserWorkout(workoutId: Int, userId: Int): List<Exercise>
+    fun getExercisesForUserWorkout(workoutId: Int, userId: Int): Flow<List<Exercise>>
 
     // Update an existing exercise
     @Update

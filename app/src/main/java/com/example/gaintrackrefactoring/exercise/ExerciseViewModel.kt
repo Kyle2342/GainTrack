@@ -150,7 +150,7 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
         clearInputs()
     }
 
-    // 3) Delete
+    // Delete
     fun deleteExercise(exercise: Exercise) {
         viewModelScope.launch {
             isLoading = true
@@ -160,7 +160,7 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    // 3) Start editing
+    // Start editing
     fun onEdit(exercise: Exercise) {
         exerciseBeingEdited = exercise
     }
@@ -175,7 +175,6 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
             recentExercises = recentExercises.map {
                 if (it.id == updatedExercise.id) updatedExercise else it
             }
-
             isLoading = false
         }
     }
@@ -194,7 +193,10 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
 
 
     suspend fun workoutIDToDate(id: Int): String {
-        return db.workoutDao().getDateById(id)
+        isLoading = true
+        val date = db.workoutDao().getDateById(id)
+        isLoading = false
+        return date
     }
 }
 

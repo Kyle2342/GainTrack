@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,7 +17,7 @@ fun ExerciseCard(
     exercise: Exercise,
     onDelete: (Exercise) -> Unit,
     onEdit: (Exercise) -> Unit,
-    workoutIDToDate: suspend (Int) -> String  // <- suspend function
+    workoutIDToDate: suspend (Int) -> String
 ) {
     var showDialog by remember { mutableStateOf(false) }
     var date by remember { mutableStateOf("Loading...") }
@@ -74,19 +75,19 @@ fun ExerciseCard(
         ) {
             // Left side: Exercise info
             Column(modifier = Modifier.weight(1f)) {
+
                 Text(
-                    text = exercise.name,
-                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp)
+                    text = "${exercise.name} on $date" ,
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
+                    color = MaterialTheme.colorScheme.onSurface
                 )
+
                 Spacer(modifier = Modifier.height(6.dp))
-                Text(
-                    text = "Date: $date",
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp)
-                )
-                Spacer(modifier = Modifier.height(4.dp))
+
                 Text(
                     text = "${exercise.sets}×${exercise.reps}×${exercise.weight} lb",
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.sp)
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             // Right side: Buttons

@@ -10,8 +10,6 @@ object DatabaseProvider {
 
     fun getDatabase(context: Context): AppDatabase {
         // Double-checked locking to ensure only one instance is created.
-
-
         return INSTANCE ?: synchronized(this) {
             val instance = Room.databaseBuilder(
                 context.applicationContext,

@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -24,24 +25,25 @@ fun BottomBar(nav: NavHostController) {
     NavigationBar(modifier = Modifier.height(120.dp)) {
         NavigationBarItem(
             icon = { Icon(Icons.Default.FitnessCenter, contentDescription = "Workout") },
-            label = { Text("Workout") },
+            label = { Text("New Workout") },
             selected = currentDestination?.hierarchy?.any { it.route == Workout::class.java.canonicalName } == true,
             onClick = { nav.navigate(Workout) { launchSingleTop = true} },
         )
 
         NavigationBarItem(
             icon = { Icon(Icons.Default.FitnessCenter, contentDescription = "Exercise") },
-            label = { Text("Exercise") },
-            selected = currentDestination?.hierarchy?.any { it.route == Workout::class.java.canonicalName } == true,
+            label = { Text("New Exercise") },
+            selected = currentDestination?.hierarchy?.any { it.route == Exercise::class.java.canonicalName } == true,
             onClick = { nav.navigate(Exercise) { launchSingleTop = true} },
         )
-        /*
+
         NavigationBarItem(
+            icon = { Icon(Icons.Default.History, contentDescription = "Log") },
+            label = { Text("Log") },
             selected = currentDestination?.hierarchy?.any { it.route == Log::class.java.canonicalName } == true,
             onClick = { nav.navigate(Log) { launchSingleTop = true } },
-            icon = { Icon(Icons.Default.History, "") },
-            label = { Text("Log") }
         )
+                /*
         NavigationBarItem(
             selected = currentDestination?.hierarchy?.any { it.route == Settings::class.java.canonicalName } == true,
             onClick = { nav.navigate(Settings) { launchSingleTop = true } },

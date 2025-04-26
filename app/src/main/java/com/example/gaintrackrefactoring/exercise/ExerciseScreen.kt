@@ -8,118 +8,165 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component1
+import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component2
+import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component3
+import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component4
+import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component5
+import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component6
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.sp
+import com.example.gaintrackrefactoring.workout.WorkoutSummaryCard
 
 
 @Composable
 fun ExerciseScreen(
     viewModel: ExerciseViewModel,
 ) {
+    // to handle moving focus between TextFields
+    val (nameTf, setTf, repTf, weightTf) = remember { FocusRequester.createRefs() }
+    val keyboardController = LocalSoftwareKeyboardController.current
+    LaunchedEffect(true) {
+        nameTf.requestFocus()
+    }
 
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .padding(16.dp)
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxSize()
     ) {
 
-        Box(
+        Text(
+            "New Exercise",
+            fontSize = 36.sp,
             modifier = Modifier
-                .fillMaxWidth(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("Add Exercise", style = MaterialTheme.typography.headlineSmall)
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
+                .padding(16.dp)
+                .focusRequester(nameTf)
+        )
 
         OutlinedTextField(
             value = viewModel.name,
             onValueChange = { viewModel.name = it },
+            placeholder = { Text("Exercise Name") },
+            singleLine = true,
+            modifier = Modifier.padding(16.dp).focusRequester(nameTf),
             label = { Text("Exercise Name") },
-            modifier = Modifier.fillMaxWidth()
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Text),
+            keyboardActions = KeyboardActions(onNext = { setTf.requestFocus() })
         )
 
-        Row(modifier = Modifier.fillMaxWidth()) {
-            OutlinedTextField(
-                value = viewModel.sets,
-                onValueChange = { viewModel.sets = it },
-                label = { Text("Sets") },
-                modifier = Modifier.weight(1f).padding(end = 4.dp)
-            )
-            OutlinedTextField(
-                value = viewModel.reps,
-                onValueChange = { viewModel.reps = it },
-                label = { Text("Reps") },
-                modifier = Modifier.weight(1f).padding(horizontal = 4.dp)
-            )
-            OutlinedTextField(
-                value = viewModel.weight,
-                onValueChange = { viewModel.weight = it },
-                label = { Text("Weight (lb)") },
-                modifier = Modifier.weight(1f).padding(start = 4.dp)
-            )
-        }
+        OutlinedTextField(
+            value = viewModel.sets,
+            onValueChange = { viewModel.sets = it },
+            placeholder = { Text("Sets") },
+            singleLine = true,
+            modifier = Modifier.padding(16.dp).focusRequester(setTf),
+            label = { Text("Sets") },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Text),
+            keyboardActions = KeyboardActions(onNext = { repTf.requestFocus() })
+        )
 
-        Spacer(modifier = Modifier.height(12.dp))
-        Box(
-            modifier = Modifier
-                .fillMaxWidth(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("Select Workout", style = MaterialTheme.typography.titleMedium)
-        }
+        OutlinedTextField(
+            value = viewModel.reps,
+            onValueChange = { viewModel.reps = it },
+            placeholder = { Text("Reps") },
+            singleLine = true,
+            modifier = Modifier.padding(16.dp).focusRequester(repTf),
+            label = { Text("Reps") },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Text),
+            keyboardActions = KeyboardActions(onNext = { weightTf.requestFocus() })
+        )
+
+        OutlinedTextField(
+            value = viewModel.weight,
+            onValueChange = { viewModel.weight = it },
+            placeholder = { Text("Weight (lb)") },
+            singleLine = true,
+            modifier = Modifier.padding(16.dp).focusRequester(weightTf),
+            label = { Text("Weight (lb)") },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = KeyboardType.Text),
+            keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() })
+        )
+
 
         if (viewModel.workouts.isEmpty()) {
             Text(
-                text = "No workouts found. Please create a workout before adding exercises.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.error
+                text = "No Workouts Found\nCreate New Workout",
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.padding(16.dp)
             )
-        } else {
-            LazyRow {
-                items(viewModel.workouts) { workout ->
-                    WorkoutSelectedCard(
-                        workout = workout,
-                        onClick = viewModel::onClick,
-                        isWorkoutSelected = viewModel::isWorkoutSelected
-                    )
+        }
+
+        else {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(14.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+
+                LazyRow {
+                    items(viewModel.workouts) { workout ->
+                        WorkoutSelectedCard(
+                            workout = workout,
+                            onClick = viewModel::onClick,
+                            isWorkoutSelected = viewModel::isWorkoutSelected
+                        )
+                    }
+
                 }
             }
-        }
 
-        Spacer(modifier = Modifier.height(12.dp))
-
-
-        Button(onClick = {
-            if (viewModel.validateInputs()) {
-                viewModel.addExercise()
+            Button(
+                onClick = {
+                    if (viewModel.validateInputs()) {
+                        viewModel.addExercise()
+                    }
+                },
+                modifier = Modifier.padding(14.dp)
+            ) {
+                Text("Add")
             }
-            // If false, errorMessage is already set and shown in the UI
-        }) {
-            Text("Add")
+
         }
 
-
-        viewModel.errorMessage?.let {
-            Spacer(modifier = Modifier.height(12.dp))
-            Text("Error: $it", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.error)
-        }
-
-
-        Spacer(modifier = Modifier.height(16.dp))
-        Text("Your Recent Exercises", style = MaterialTheme.typography.headlineSmall)
-
-
-        LazyColumn {
-            items(viewModel.recentExercises) { exercise ->
-                ExerciseCard(
-                    exercise = exercise,
-                    onDelete = viewModel::deleteExercise,
-                    onEdit = viewModel::onEdit,
-                    workoutIDToDate = { id -> viewModel.workoutIDToDate(id) }
+        if (viewModel.workouts.isNotEmpty()) {
+            viewModel.errorMessage?.let {
+                Text(
+                    "Error: $it",
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(14.dp),
                 )
             }
         }
 
+
+        Box(
+            modifier = Modifier
+                .padding(14.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            if (viewModel.recentExercises.isNotEmpty()) {
+                LazyColumn {
+                    items(viewModel.recentExercises) { exercise ->
+                        ExerciseCard(
+                            exercise = exercise,
+                            onDelete = viewModel::deleteExercise,
+                            onEdit = viewModel::onEdit,
+                            workoutIDToDate = viewModel::workoutIDToDate
+                        )
+                    }
+                }
+            } else {
+                Text("No Recent Exercises", style = MaterialTheme.typography.headlineSmall)
+            }
+        }
 
         viewModel.exerciseBeingEdited?.let { exercise ->
             EditExerciseDialog(
