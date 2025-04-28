@@ -16,7 +16,7 @@ fun AppNavGraph() {
     NavHost(navController = navController, startDestination = startDest) {
         authGraph(navController)
         composable<Main> {
-            MainScreen()
+            MainScreen(navController)
         }
     }
 }

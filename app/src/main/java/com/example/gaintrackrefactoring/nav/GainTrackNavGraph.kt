@@ -18,12 +18,15 @@ import com.example.gaintrackrefactoring.exercise.ExerciseScreen
 import com.example.gaintrackrefactoring.exercise.ExerciseViewModel
 import com.example.gaintrackrefactoring.log.LogScreen
 import com.example.gaintrackrefactoring.log.LogViewModel
+import com.example.gaintrackrefactoring.settings.SettingsScreen
+import com.example.gaintrackrefactoring.settings.SettingsViewModel
 
 @OptIn(ExperimentalComposeUiApi::class)
 @ExperimentalFoundationApi
 @Composable
 fun GainTrackNavGraph(
     navController: NavHostController,
+    mainOrAuthNav : NavHostController,
     modifier: Modifier = Modifier
 ) {
     NavHost(
@@ -49,18 +52,16 @@ fun GainTrackNavGraph(
             LogScreen(logViewModel)
         }
 
-        /*
-composable<Settings> {
-val context = LocalContext.current
-val vm = SettingsViewModel(context)
-SettingsScreen(vm, onLogout = {
-UserPrefs.clear(context)
-navController.navigate(Auth) {
-    popUpTo(Settings) { inclusive = true }
-}
-})
-}
+        composable<Settings> {
+            val context = LocalContext.current
+            val settingsScreen: SettingsViewModel = viewModel(viewModelStoreOwner = context as ComponentActivity)
+            SettingsScreen(settingsScreen, onLogout = {
+                mainOrAuthNav.navigate(Auth) {
+                    popUpTo(mainOrAuthNav.graph.startDestinationId) { inclusive = true }
+                    launchSingleTop = true
+                }
+            })
+        }
 
-*/
     }
 }

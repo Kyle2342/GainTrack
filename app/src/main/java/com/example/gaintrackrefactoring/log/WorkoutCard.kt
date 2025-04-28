@@ -74,46 +74,49 @@ fun WorkoutCard(
             containerColor = if (isWorkoutSelected(workout)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface
         ),
         modifier = Modifier
-            .padding(horizontal = 16.dp)
-            .fillMaxWidth()
+            .padding(16.dp)
             .clickable { onClick(workout) }
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
                 text = workout.date,
-                fontSize = 20.sp,
+                fontSize = 24.sp,
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
                 text = workout.targetMuscle,
-                fontSize = 16.sp,
+                fontSize = 20.sp,
                 style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(top = 8.dp)
             )
+
+
+            // Right side: Buttons
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                Button(
+                    onClick = { onEdit(workout) },
+                    modifier = Modifier.padding(top = 8.dp, end = 8.dp)
+                ) {
+                    Text("Edit")
+                }
+                Button(
+                    onClick = { showDialog = true },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
+                    modifier = Modifier.padding(top = 8.dp)
+                ) {
+                    Text("Delete")
+                }
+            }
         }
 
-        // Right side: Buttons
-        Row {
-            Button(
-                onClick = { onEdit(workout) },
-                modifier = Modifier.padding(end = 8.dp)
-            ) {
-                Text("Edit")
-            }
-            Button(
-                onClick = { showDialog = true },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError
-                )
-            ) {
-                Text("Delete")
-            }
-        }
     }
 }

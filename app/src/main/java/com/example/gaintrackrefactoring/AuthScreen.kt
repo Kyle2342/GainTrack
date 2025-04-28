@@ -10,11 +10,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component1
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component2
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component3
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component4
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component5
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
@@ -22,14 +17,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/**
- * UI for login/register screen.
- * Dynamically switches between modes based on viewModel.isRegistering.
- */
+
+//Dynamically switches between modes based on viewModel.isRegistering.
 @Composable
 fun AuthScreen(
     viewModel: AuthViewModel,
-    onLoginSuccess: (Int) -> Unit
+    onLoginSuccess: (Int) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     // to handle moving focus between TextFields
     val (emailTf, passwordTf) = remember { FocusRequester.createRefs() }
@@ -40,7 +34,7 @@ fun AuthScreen(
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxSize()
+        modifier = modifier.fillMaxWidth()
     ) {
         Text(
             text = if (viewModel.isRegistering) "Register" else "Login",

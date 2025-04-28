@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.ImageAspectRatio
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -43,14 +44,13 @@ fun BottomBar(nav: NavHostController) {
             selected = currentDestination?.hierarchy?.any { it.route == Log::class.java.canonicalName } == true,
             onClick = { nav.navigate(Log) { launchSingleTop = true } },
         )
-                /*
+
         NavigationBarItem(
+            icon = { Icon(Icons.Default.ImageAspectRatio, "Settings") },
+            label = { Text("Settings") },
             selected = currentDestination?.hierarchy?.any { it.route == Settings::class.java.canonicalName } == true,
             onClick = { nav.navigate(Settings) { launchSingleTop = true } },
-            icon = { Icon(Icons.Default.Settings, "") },
-            label = { Text("Settings") }
         )
 
-         */
     }
 }
