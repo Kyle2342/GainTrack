@@ -15,21 +15,23 @@ import com.example.gaintrackrefactoring.Workout
 
 
 @Composable
-fun WorkoutSummaryCard(
+fun WorkoutCard(
     workout: Workout,
     onDelete: (Workout) -> Unit,
     onEdit: (Workout) -> Unit
 ) {
-    var showDialog by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
+    var showInfoDialog by remember { mutableStateOf(false) }
 
-    if (showDialog) {
+    // Delete confirmation AlertDialog
+    if (showDeleteDialog) {
         AlertDialog(
-            onDismissRequest = { showDialog = false },
+            onDismissRequest = { showDeleteDialog = false },
             confirmButton = {
                 Button(
                     onClick = {
                         onDelete(workout)
-                        showDialog = false
+                        showDeleteDialog = false
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error,
@@ -41,7 +43,7 @@ fun WorkoutSummaryCard(
             },
             dismissButton = {
                 Button(
-                    onClick = { showDialog = false },
+                    onClick = { showDeleteDialog = false },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.secondary,
                         contentColor = MaterialTheme.colorScheme.onSecondary
@@ -59,23 +61,51 @@ fun WorkoutSummaryCard(
         )
     }
 
+    // Workout Summary AlertDialog
+    if (showInfoDialog) {
+        AlertDialog(
+            onDismissRequest = { showInfoDialog = false },
+            confirmButton = {
+                Button(
+                    onClick = { showInfoDialog = false }
+                ) {
+                    Text("Close")
+                }
+            },
+            title = {
+                Text("Workout Summary", style = MaterialTheme.typography.titleLarge)
+            },
+            text = {
+                Column {
+                    Text(
+                        "On ${workout.date}, you trained ${workout.targetMuscle} for ${workout.lengthOfWorkout}, focusing on ${workout.styleOfTraining}.",
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        "Description: ${workout.description}",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+        )
+    }
+
     ElevatedCard(
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),
         modifier = Modifier
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .fillMaxWidth()
-            .clickable { /* Future action here */ }
+            .clickable { showInfoDialog = true }
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable { /* Future action */ }
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            // Left side: Workout info
             Column(
                 modifier = Modifier.weight(1f)
             ) {
@@ -94,7 +124,6 @@ fun WorkoutSummaryCard(
                 )
             }
 
-            // Right side: Buttons
             Row {
                 Button(
                     onClick = { onEdit(workout) },
@@ -104,7 +133,7 @@ fun WorkoutSummaryCard(
                 }
 
                 Button(
-                    onClick = { showDialog = true },
+                    onClick = { showDeleteDialog = true },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error,
                         contentColor = MaterialTheme.colorScheme.onError
@@ -116,6 +145,4 @@ fun WorkoutSummaryCard(
         }
     }
 }
-
-
 

@@ -1,5 +1,7 @@
 package com.example.gaintrackrefactoring.workout
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -29,116 +32,157 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun WorkoutScreen(
     viewModel: WorkoutViewModel,
+
 ) {
     // to handle moving focus between TextFields
     val (dateTf, targetMuscleTf, lengthOfWorkoutTf, styleOfTrainingTf, descriptionTf) = remember { FocusRequester.createRefs() }
     val keyboardController = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+
     LaunchedEffect(true) {
         dateTf.requestFocus()
     }
 
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxSize()
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .clickable(
+                indication = null, // No ripple animation
+                interactionSource = remember { MutableInteractionSource() }
+            ) {
+                focusManager.clearFocus()
+            }
     ) {
 
-        Text(
-            text = "New Workout",
-            fontSize = 36.sp,
-            modifier = Modifier
-                .padding(16.dp)
-                .focusRequester(dateTf)
-        )
-
-        OutlinedTextField(
-            value = viewModel.date,
-            onValueChange = { viewModel.date = it },
-            placeholder = { Text("e.g. 04-25-2025") },
-            singleLine = true,
-            modifier = Modifier.padding(16.dp).focusRequester(dateTf),
-            label = { Text("Date") },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Text),
-            keyboardActions = KeyboardActions(onNext = { targetMuscleTf.requestFocus() })
-        )
-
-        OutlinedTextField(
-            value = viewModel.targetMuscle,
-            onValueChange = { viewModel.targetMuscle = it },
-            placeholder = { Text("Target Muscle(s)") },
-            singleLine = true,
-            modifier = Modifier.padding(16.dp).focusRequester(targetMuscleTf),
-            label = { Text("Target Muscle(s)") },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Text),
-            keyboardActions = KeyboardActions(onNext = { lengthOfWorkoutTf.requestFocus() })
-        )
-
-        OutlinedTextField(
-            value = viewModel.lengthOfWorkout,
-            onValueChange = { viewModel.lengthOfWorkout = it },
-            placeholder = { Text("Length of Workout") },
-            singleLine = true,
-            modifier = Modifier.padding(16.dp).focusRequester(lengthOfWorkoutTf),
-            label = { Text("Length of Workout") },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Text),
-            keyboardActions = KeyboardActions(onNext = { styleOfTrainingTf.requestFocus() })
-        )
-
-        OutlinedTextField(
-            value = viewModel.styleOfTraining,
-            onValueChange = { viewModel.styleOfTraining = it },
-            placeholder = { Text("e.g. Strength, Hypertrophy") },
-            singleLine = true,
-            modifier = Modifier.padding(16.dp).focusRequester(styleOfTrainingTf),
-            label = { Text("Style of Training") },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Text),
-            keyboardActions = KeyboardActions(onNext = { descriptionTf.requestFocus() })
-        )
-
-        OutlinedTextField(
-            value = viewModel.description,
-            onValueChange = { viewModel.description = it },
-            placeholder = { Text("Description") },
-            singleLine = true,
-            modifier = Modifier.padding(16.dp).focusRequester(descriptionTf),
-            label = { Text("Description") },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = KeyboardType.Text),
-            keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() })
-        )
-
-        Button(
-            onClick = viewModel::addWorkout,
-            modifier = Modifier
-                .padding(14.dp)
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxSize()
         ) {
-            Text("Add")
-        }
 
-        Box(
-            modifier = Modifier
-                .padding(16.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            if (viewModel.workouts.isNotEmpty()) {
-                LazyColumn {
-                    items(viewModel.workouts) { workout ->
-                        WorkoutSummaryCard(
-                            workout = workout,
-                            onDelete = viewModel::deleteWorkout,
-                            onEdit = viewModel::onEdit
-                        )
-                    }
-                }
-            } else {
-                Text("No Recent Workouts", style = MaterialTheme.typography.headlineSmall)
-            }
-        }
-
-        viewModel.workoutBeingEdited?.let { workout ->
-            EditWorkoutDialog(
-                workout = workout,
-                onDismiss = viewModel::onDismiss,
-                onSave = viewModel::onSave
+            Text(
+                text = "New Workout",
+                fontSize = 36.sp,
+                modifier = Modifier
+                    .padding(16.dp)
+                    .focusRequester(dateTf)
             )
+
+            OutlinedTextField(
+                value = viewModel.date,
+                onValueChange = { viewModel.date = it },
+                placeholder = { Text("e.g. 04-25-2025") },
+                singleLine = true,
+                modifier = Modifier.padding(16.dp).focusRequester(dateTf),
+                label = { Text("Date") },
+                keyboardOptions = KeyboardOptions(
+                    imeAction = ImeAction.Next,
+                    keyboardType = KeyboardType.Text
+                ),
+                keyboardActions = KeyboardActions(onNext = { targetMuscleTf.requestFocus() })
+            )
+
+            OutlinedTextField(
+                value = viewModel.targetMuscle,
+                onValueChange = { viewModel.targetMuscle = it },
+                placeholder = { Text("Target Muscle(s)") },
+                singleLine = true,
+                modifier = Modifier.padding(16.dp).focusRequester(targetMuscleTf),
+                label = { Text("Target Muscle(s)") },
+                keyboardOptions = KeyboardOptions(
+                    imeAction = ImeAction.Next,
+                    keyboardType = KeyboardType.Text
+                ),
+                keyboardActions = KeyboardActions(onNext = { lengthOfWorkoutTf.requestFocus() })
+            )
+
+            OutlinedTextField(
+                value = viewModel.lengthOfWorkout,
+                onValueChange = { viewModel.lengthOfWorkout = it },
+                placeholder = { Text("Length of Workout") },
+                singleLine = true,
+                modifier = Modifier.padding(16.dp).focusRequester(lengthOfWorkoutTf),
+                label = { Text("Length of Workout") },
+                keyboardOptions = KeyboardOptions(
+                    imeAction = ImeAction.Next,
+                    keyboardType = KeyboardType.Text
+                ),
+                keyboardActions = KeyboardActions(onNext = { styleOfTrainingTf.requestFocus() })
+            )
+
+            OutlinedTextField(
+                value = viewModel.styleOfTraining,
+                onValueChange = { viewModel.styleOfTraining = it },
+                placeholder = { Text("e.g. Strength, Hypertrophy") },
+                singleLine = true,
+                modifier = Modifier.padding(16.dp).focusRequester(styleOfTrainingTf),
+                label = { Text("Style of Training") },
+                keyboardOptions = KeyboardOptions(
+                    imeAction = ImeAction.Next,
+                    keyboardType = KeyboardType.Text
+                ),
+                keyboardActions = KeyboardActions(onNext = { descriptionTf.requestFocus() })
+            )
+
+            OutlinedTextField(
+                value = viewModel.description,
+                onValueChange = { viewModel.description = it },
+                placeholder = { Text("Description") },
+                singleLine = true,
+                modifier = Modifier.padding(16.dp).focusRequester(descriptionTf),
+                label = { Text("Description") },
+                keyboardOptions = KeyboardOptions(
+                    imeAction = ImeAction.Done,
+                    keyboardType = KeyboardType.Text
+                ),
+                keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() })
+            )
+
+            Button(
+                onClick = {
+                    if (viewModel.validateInputs()) {
+                    viewModel.addWorkout()
+                    }
+                },
+                modifier = Modifier.padding(14.dp)
+            ) {
+                Text("Add")
+            }
+
+            viewModel.errorMessage?.let {
+                Text(
+                    "Error: $it",
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(14.dp),
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .padding(16.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                if (viewModel.workouts.isNotEmpty()) {
+                    LazyColumn {
+                        items(viewModel.workouts) { workout ->
+                            WorkoutCard(
+                                workout = workout,
+                                onDelete = viewModel::deleteWorkout,
+                                onEdit = viewModel::onEdit
+                            )
+                        }
+                    }
+                } else {
+                    Text("No Recent Workouts", style = MaterialTheme.typography.headlineSmall)
+                }
+            }
+
+            viewModel.workoutBeingEdited?.let { workout ->
+                EditWorkoutDialog(
+                    workout = workout,
+                    onDismiss = viewModel::onDismiss,
+                    onSave = viewModel::onSave
+                )
+            }
         }
     }
 }

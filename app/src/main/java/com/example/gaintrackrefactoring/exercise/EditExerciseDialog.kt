@@ -44,7 +44,15 @@ fun EditExerciseDialog(
             }) { Text("Save") }
         },
         dismissButton = {
-            Button(onClick = onDismiss) { Text("Cancel") }
+            Button(
+                onClick = { onDismiss() },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    contentColor = MaterialTheme.colorScheme.onSecondary
+                )
+            ) {
+                Text("Cancel")
+            }
         },
         title = { Text("Edit Exercise") },
         text = {

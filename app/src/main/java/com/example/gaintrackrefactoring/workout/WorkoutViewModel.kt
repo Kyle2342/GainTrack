@@ -30,6 +30,7 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
     var errorMessage by mutableStateOf<String?>(null)
     var isLoading by mutableStateOf(false)
 
+
     init {
         fetchWorkouts()
     }
@@ -107,5 +108,56 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
     fun onSave(updatedWorkout: Workout){
         updateWorkout(updatedWorkout)
         workoutBeingEdited = null
+    }
+
+    fun validateInputs(): Boolean {
+        // Clear previous error
+        errorMessage = null
+
+        // Validate date
+        if (date.isBlank()) {
+            errorMessage = "Date cannot be blank."
+            return false
+        }
+
+        if (!isValidDateFormat(date)) {
+            errorMessage = "Invalid date format. Use MM-DD-YYYY."
+            return false
+        }
+
+        // Validate target muscle
+        if (targetMuscle.isBlank()) {
+            errorMessage = "Target Muscle(s) cannot be blank."
+            return false
+        }
+
+        // Validate length of workout
+        if (lengthOfWorkout.isBlank()) {
+            errorMessage = "Length of Workout cannot be blank."
+            return false
+        }
+
+        if (!isValidLength(lengthOfWorkout)) {
+            errorMessage = "Length must be a valid number (e.g., 60 min)."
+            return false
+        }
+
+        // Validate style of training
+        if (styleOfTraining.isBlank()) {
+            errorMessage = "Style of Training cannot be blank."
+            return false
+        }
+
+        // Description is optional, so no validation required
+        return true
+    }
+
+    fun isValidDateFormat(date: String): Boolean {
+        val regex = """^\d{2}-\d{2}-\d{4}$""".toRegex()
+        return regex.matches(date)
+    }
+
+    fun isValidLength(length: String): Boolean {
+        return length.toIntOrNull() != null || length.matches("""^\d+\s*(min|mins|minutes|hr|hrs|hour|hours)$""".toRegex())
     }
 }

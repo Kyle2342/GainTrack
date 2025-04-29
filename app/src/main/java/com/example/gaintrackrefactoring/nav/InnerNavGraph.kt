@@ -9,11 +9,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.gaintrackrefactoring.workout.WorkoutScreen
 import com.example.gaintrackrefactoring.workout.WorkoutViewModel
-import com.example.gaintrackrefactoring.UserPrefs
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.ui.ExperimentalComposeUiApi
-import com.example.gaintrackrefactoring.MainActivity
 import com.example.gaintrackrefactoring.exercise.ExerciseScreen
 import com.example.gaintrackrefactoring.exercise.ExerciseViewModel
 import com.example.gaintrackrefactoring.log.LogScreen
@@ -24,7 +22,7 @@ import com.example.gaintrackrefactoring.settings.SettingsViewModel
 @OptIn(ExperimentalComposeUiApi::class)
 @ExperimentalFoundationApi
 @Composable
-fun GainTrackNavGraph(
+fun InnerNavGraph(
     navController: NavHostController,
     mainOrAuthNav : NavHostController,
     modifier: Modifier = Modifier

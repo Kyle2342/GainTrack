@@ -7,7 +7,6 @@ import androidx.lifecycle.viewModelScope
 import com.example.gaintrackrefactoring.DatabaseProvider
 import com.example.gaintrackrefactoring.User
 import com.example.gaintrackrefactoring.UserPrefs
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 // ViewModel that manages authentication logic
@@ -26,8 +25,6 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             isLoading = true
             errorMessage = null
-
-            delay(10000)  // <- ADD THIS: simulate a 2 second delay
 
             if (email.isBlank() || password.isBlank()) {
                 errorMessage = "Email and password are required"
@@ -78,4 +75,6 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
         password = ""
         errorMessage = null
     }
+
+
 }

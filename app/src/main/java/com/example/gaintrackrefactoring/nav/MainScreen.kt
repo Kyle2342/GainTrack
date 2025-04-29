@@ -28,6 +28,6 @@ fun MainScreen(mainOrAuthNav: NavHostController) {
 
         bottomBar = { BottomBar(navController) }
     ) { innerPadding ->
-        GainTrackNavGraph(navController, mainOrAuthNav, Modifier.padding(innerPadding))
+        InnerNavGraph(navController, mainOrAuthNav, Modifier.padding(innerPadding))
     }
 }
