@@ -23,7 +23,7 @@ fun LogScreen(
         modifier = Modifier.fillMaxSize()
     ) {
 
-        Text("Workout Log", fontSize = 36.sp, modifier = Modifier.padding(16.dp))
+        Text("Log", fontSize = 36.sp, modifier = Modifier.padding(16.dp))
 
 
         if (viewModel.workouts.isEmpty()) {

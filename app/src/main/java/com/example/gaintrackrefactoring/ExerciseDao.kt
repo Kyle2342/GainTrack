@@ -24,6 +24,15 @@ interface ExerciseDao {
 """)
     fun getExercisesForUserWorkout(workoutId: Int, userId: Int): Flow<List<Exercise>>
 
+    // Get all exercises for all workouts of a specific user
+    @Query("""
+    SELECT * FROM exercises 
+    WHERE workoutId IN (
+        SELECT id FROM workouts WHERE userId = :userId
+    )
+""")
+    fun getAllExercisesForUser(userId: Int): Flow<List<Exercise>>
+
     // Update an existing exercise
     @Update
     suspend fun update(exercise: Exercise)

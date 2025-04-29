@@ -12,18 +12,11 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component1
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component2
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component3
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component4
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component5
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component6
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.sp
-import com.example.gaintrackrefactoring.workout.WorkoutSummaryCard
 
 
 @Composable
@@ -152,9 +145,9 @@ fun ExerciseScreen(
                 .padding(14.dp),
             contentAlignment = Alignment.Center
         ) {
-            if (viewModel.recentExercises.isNotEmpty()) {
+            if (viewModel.exercises.isNotEmpty()) {
                 LazyColumn {
-                    items(viewModel.recentExercises) { exercise ->
+                    items(viewModel.exercises) { exercise ->
                         ExerciseCard(
                             exercise = exercise,
                             onDelete = viewModel::deleteExercise,

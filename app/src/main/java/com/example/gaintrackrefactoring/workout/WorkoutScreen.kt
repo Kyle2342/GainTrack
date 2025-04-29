@@ -118,9 +118,9 @@ fun WorkoutScreen(
                 .padding(16.dp),
             contentAlignment = Alignment.Center
         ) {
-            if (viewModel.recentWorkouts.isNotEmpty()) {
+            if (viewModel.workouts.isNotEmpty()) {
                 LazyColumn {
-                    items(viewModel.recentWorkouts) { workout ->
+                    items(viewModel.workouts) { workout ->
                         WorkoutSummaryCard(
                             workout = workout,
                             onDelete = viewModel::deleteWorkout,

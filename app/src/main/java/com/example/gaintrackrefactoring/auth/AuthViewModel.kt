@@ -1,11 +1,13 @@
-package com.example.gaintrackrefactoring
+package com.example.gaintrackrefactoring.auth
 
 import android.app.Application
-import android.content.Context
 import androidx.compose.runtime.*
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.gaintrackrefactoring.DatabaseProvider
+import com.example.gaintrackrefactoring.User
+import com.example.gaintrackrefactoring.UserPrefs
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 // ViewModel that manages authentication logic
@@ -25,6 +27,8 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
             isLoading = true
             errorMessage = null
 
+            delay(10000)  // <- ADD THIS: simulate a 2 second delay
+
             if (email.isBlank() || password.isBlank()) {
                 errorMessage = "Email and password are required"
                 isLoading = false
@@ -42,6 +46,7 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
                     val userId = db.userDao().insert(User(email = email, password = password)).toInt()
                     UserPrefs.saveUserId(app, userId)
                     isLoading = false
+                    clearFields()
                     onSuccess(userId)
                 }
             } else {
@@ -49,6 +54,7 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
                 if (user != null) {
                     UserPrefs.saveUserId(app, user.id)
                     isLoading = false
+                    clearFields()
                     onSuccess(user.id)
                 } else {
                     errorMessage = "Invalid email or password"
@@ -65,5 +71,11 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
         password = ""
         errorMessage = null
         isLoading = false
+    }
+
+    fun clearFields() {
+        email = ""
+        password = ""
+        errorMessage = null
     }
 }

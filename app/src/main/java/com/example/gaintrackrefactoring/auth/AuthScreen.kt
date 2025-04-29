@@ -1,4 +1,4 @@
-package com.example.gaintrackrefactoring
+package com.example.gaintrackrefactoring.auth
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardActions
@@ -43,46 +43,37 @@ fun AuthScreen(
             modifier = Modifier.padding(16.dp).focusRequester(emailTf)
         )
 
-        // Email and Password fields (only when not loading)
-        if (!viewModel.isLoading) {
-            OutlinedTextField(
-                value = viewModel.email,
-                onValueChange = { viewModel.email = it },
-                placeholder = { Text("Email") },
-                singleLine = true,
-                modifier = Modifier.padding(16.dp).focusRequester(emailTf),
-                label = { Text("Email") },
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Text),
-                keyboardActions = KeyboardActions(onNext = { passwordTf.requestFocus() })
-            )
+        OutlinedTextField(
+            value = viewModel.email,
+            onValueChange = { viewModel.email = it },
+            placeholder = { Text("Email") },
+            singleLine = true,
+            modifier = Modifier.padding(16.dp).focusRequester(emailTf),
+            label = { Text("Email") },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Text),
+            keyboardActions = KeyboardActions(onNext = { passwordTf.requestFocus() })
+        )
 
-            OutlinedTextField(
-                value = viewModel.password,
-                onValueChange = { viewModel.password = it },
-                placeholder = { Text("Password") },
-                singleLine = true,
-                modifier = Modifier.padding(16.dp).focusRequester(passwordTf),
-                label = { Text("Password") },
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = KeyboardType.Text),
-                keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() })
-            )
+        OutlinedTextField(
+            value = viewModel.password,
+            onValueChange = { viewModel.password = it },
+            placeholder = { Text("Password") },
+            singleLine = true,
+            modifier = Modifier.padding(16.dp).focusRequester(passwordTf),
+            label = { Text("Password") },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = KeyboardType.Text),
+            keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() })
+        )
 
-        }
-
-        // Submit button OR loading spinner
-        if (viewModel.isLoading) {
-            CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
-        } else {
-            Button(
-                onClick = {
-                    viewModel.authenticate { userId ->
-                        if (userId != null) onLoginSuccess(userId)
-                    }
-                },
-                modifier = Modifier.padding(8.dp)
-            ) {
-                Text(if (viewModel.isRegistering) "Register" else "Login")
-            }
+        Button(
+            onClick = {
+                viewModel.authenticate { userId ->
+                    if (userId != null) onLoginSuccess(userId)
+                }
+                      },
+            modifier = Modifier.padding(8.dp)
+        ) {
+            Text(if (viewModel.isRegistering) "Register" else "Login")
         }
 
         // Toggle login/register

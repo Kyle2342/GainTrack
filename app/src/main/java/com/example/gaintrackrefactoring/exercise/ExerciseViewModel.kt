@@ -12,7 +12,6 @@ import com.example.gaintrackrefactoring.UserPrefs
 import com.example.gaintrackrefactoring.Workout
 import kotlinx.coroutines.launch
 import kotlin.String
-import kotlin.collections.plus
 
 class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
 
@@ -33,7 +32,7 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
     var errorMessage by mutableStateOf<String?>(null)
 
     // Recent Exercises added
-    var recentExercises by mutableStateOf<List<Exercise>>(emptyList())
+    var exercises by mutableStateOf<List<Exercise>>(emptyList())
 
     // Exercise edit request
     var exerciseBeingEdited by mutableStateOf<Exercise?>(null)
@@ -45,16 +44,32 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
     var isLoading by mutableStateOf(false)
 
     init {
+        fetchWorkouts()
+        fetchExercises()
+    }
+
+    fun fetchWorkouts() {
         viewModelScope.launch {
             isLoading = true
-
             // Collect updates from the database using a Flow
             // This will automatically trigger when the DB changes
             db.workoutDao().getWorkoutsByUserId(currentUserId)
                 .collect { workoutList ->
                     workouts = workoutList
-                    isLoading = false
                 }
+            isLoading = false
+        }
+    }
+    fun fetchExercises() {
+        viewModelScope.launch {
+            isLoading = true
+            // Collect updates from the database using a Flow
+            // This will automatically trigger when the DB changes
+            db.exerciseDao().getAllExercisesForUser(currentUserId)
+                .collect { exerciseList ->
+                    exercises = exerciseList.reversed()
+                }
+            isLoading = false
         }
     }
 
@@ -142,9 +157,7 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
         )
         viewModelScope.launch {
             isLoading = true
-            val generatedId = db.exerciseDao().insert(newExercise)
-            val savedExercise = newExercise.copy(id = generatedId.toInt())
-            recentExercises += savedExercise
+            db.exerciseDao().insert(newExercise)
             isLoading = false
         }
         clearInputs()
@@ -155,7 +168,6 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             isLoading = true
             db.exerciseDao().delete(exercise)
-            recentExercises = recentExercises.filter { it.id != exercise.id }
             isLoading = false
         }
     }
@@ -170,11 +182,6 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             isLoading = true
             db.exerciseDao().update(updatedExercise)
-
-            // Update the in-memory list too
-            recentExercises = recentExercises.map {
-                if (it.id == updatedExercise.id) updatedExercise else it
-            }
             isLoading = false
         }
     }

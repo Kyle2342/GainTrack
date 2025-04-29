@@ -1,12 +1,10 @@
 package com.example.gaintrackrefactoring.workout
 
 import android.app.Application
-import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.gaintrackrefactoring.DatabaseProvider
 import com.example.gaintrackrefactoring.UserPrefs
@@ -25,13 +23,29 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
     var styleOfTraining by mutableStateOf("")
     var description by mutableStateOf("")
 
-    var recentWorkouts by mutableStateOf<List<Workout>>(emptyList())
+    var workouts by mutableStateOf<List<Workout>>(emptyList())
 
     var workoutBeingEdited by mutableStateOf<Workout?>(null)
 
     var errorMessage by mutableStateOf<String?>(null)
     var isLoading by mutableStateOf(false)
 
+    init {
+        fetchWorkouts()
+    }
+
+    fun fetchWorkouts() {
+        viewModelScope.launch {
+            isLoading = true
+            // Collect updates from the database using a Flow
+            // This will automatically trigger when the DB changes
+            db.workoutDao().getWorkoutsByUserId(currentUserId)
+                .collect { workoutList ->
+                    workouts = workoutList.reversed()
+                }
+            isLoading = false
+        }
+    }
 
     fun clearInputs() {
         date = ""
@@ -54,9 +68,7 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
         )
         viewModelScope.launch {
             isLoading = true
-            val generatedId = db.workoutDao().insert(newWorkout)
-            val savedWorkout = newWorkout.copy(id = generatedId.toInt())
-            recentWorkouts += savedWorkout
+            db.workoutDao().insert(newWorkout)
             isLoading = false
         }
         clearInputs()
@@ -67,7 +79,6 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             isLoading = true
             db.workoutDao().delete(workout)
-            recentWorkouts = recentWorkouts.filter { it.id != workout.id }
             isLoading = false
         }
     }
@@ -82,12 +93,6 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             isLoading = true
             db.workoutDao().update(updatedWorkout)
-
-            // Update the in-memory list too
-            recentWorkouts = recentWorkouts.map {
-                if (it.id == updatedWorkout.id) updatedWorkout else it
-            }
-
             isLoading = false
         }
     }
