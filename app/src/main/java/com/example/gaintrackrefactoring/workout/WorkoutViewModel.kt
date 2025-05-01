@@ -13,7 +13,8 @@ import kotlinx.coroutines.launch
 
 class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
 
-    private val currentUserId = UserPrefs.getUserId(app)
+    private val currentUserId: Int
+        get() = UserPrefs.getUserId(getApplication())
     private val db = DatabaseProvider.getDatabase(app)
 
     // UI input states
@@ -29,6 +30,15 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
 
     var errorMessage by mutableStateOf<String?>(null)
     var isLoading by mutableStateOf(false)
+
+    // Valid options for target muscles and training styles
+    val validMuscles = listOf(
+        "arms", "back", "chest", "legs", "shoulders", "core", "glutes", "calves"
+    ).map { it.lowercase() }
+
+    val validTrainingStyles = listOf(
+        "strength", "hypertrophy", "endurance", "power", "mobility", "cardio"
+    ).map { it.lowercase() }
 
 
     init {
@@ -70,6 +80,7 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             isLoading = true
             db.workoutDao().insert(newWorkout)
+            fetchWorkouts()
             isLoading = false
         }
         clearInputs()
@@ -111,46 +122,53 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun validateInputs(): Boolean {
-        // Clear previous error
         errorMessage = null
 
         // Validate date
         if (date.isBlank()) {
-            errorMessage = "Date cannot be blank."
+            errorMessage = "Please enter the workout date."
             return false
         }
-
         if (!isValidDateFormat(date)) {
-            errorMessage = "Invalid date format. Use MM-DD-YYYY."
+            errorMessage = "Date format is incorrect. Use MM-DD-YYYY."
             return false
         }
 
         // Validate target muscle
         if (targetMuscle.isBlank()) {
-            errorMessage = "Target Muscle(s) cannot be blank."
+            errorMessage = "Please specify at least one target muscle."
+            return false
+        }
+        if (!isValidTargetMuscle(targetMuscle)) {
+            errorMessage = "Invalid muscle group(s). (Separate with commas)."
             return false
         }
 
         // Validate length of workout
         if (lengthOfWorkout.isBlank()) {
-            errorMessage = "Length of Workout cannot be blank."
+            errorMessage = "Please enter the workout duration."
             return false
         }
-
         if (!isValidLength(lengthOfWorkout)) {
-            errorMessage = "Length must be a valid number (e.g., 60 min)."
+            errorMessage = "Duration format is invalid."
             return false
         }
 
         // Validate style of training
         if (styleOfTraining.isBlank()) {
-            errorMessage = "Style of Training cannot be blank."
+            errorMessage = "Please specify the training style."
             return false
         }
 
-        // Description is optional, so no validation required
+        if (!isValidTrainingStyle(styleOfTraining)) {
+            errorMessage = "Invalid training style."
+            return false
+        }
+
+        // Description is optional
         return true
     }
+
 
     fun isValidDateFormat(date: String): Boolean {
         val regex = """^\d{2}-\d{2}-\d{4}$""".toRegex()
@@ -158,6 +176,20 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun isValidLength(length: String): Boolean {
-        return length.toIntOrNull() != null || length.matches("""^\d+\s*(min|mins|minutes|hr|hrs|hour|hours)$""".toRegex())
+        val trimmed = length.trim()
+        val withUnits = Regex("""^\d+\s*(min|mins|minutes|hr|hrs|hour|hours)$""", RegexOption.IGNORE_CASE)
+        val timeFormat = Regex("""^\d{1,2}:\d{2}$""")
+        return withUnits.matches(trimmed) || timeFormat.matches(trimmed)
     }
+
+    fun isValidTargetMuscle(muscles: String): Boolean {
+        val muscleList = muscles.lowercase().split(",").map { it.trim() }.filter { it.isNotEmpty() }
+        return muscleList.isNotEmpty() && muscleList.all { it in validMuscles }
+    }
+
+    fun isValidTrainingStyle(style: String): Boolean {
+        val trimmed = style.lowercase().trim()
+        return trimmed in validTrainingStyles
+    }
+
 }

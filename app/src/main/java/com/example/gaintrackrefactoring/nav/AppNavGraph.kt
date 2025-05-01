@@ -9,14 +9,14 @@ import com.example.gaintrackrefactoring.UserPrefs
 
 @Composable
 fun AppNavGraph() {
-    val navController = rememberNavController()
+    val appNavController = rememberNavController()
     val context = LocalContext.current
     val startDest = if (UserPrefs.getUserId(context) == -1) Auth else Main
 
-    NavHost(navController = navController, startDestination = startDest) {
-        authGraph(navController)
+    NavHost(navController = appNavController, startDestination = startDest) {
+        authGraph(appNavController = appNavController)
         composable<Main> {
-            MainScreen(navController)
+            MainScreen(appNavController = appNavController)
         }
     }
 }

@@ -19,38 +19,65 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun BottomBar(nav: NavHostController) {
-    val backStackEntry = nav.currentBackStackEntryAsState().value
+fun BottomBar(mainNavController: NavHostController) {
+    val backStackEntry = mainNavController.currentBackStackEntryAsState().value
     val currentDestination = backStackEntry?.destination
 
-    NavigationBar(modifier = Modifier.height(120.dp)) {
+    NavigationBar {
         NavigationBarItem(
             icon = { Icon(Icons.Default.FitnessCenter, contentDescription = "Workout") },
             label = { Text("New Workout") },
             selected = currentDestination?.hierarchy?.any { it.route == Workout::class.java.canonicalName } == true,
-            onClick = { nav.navigate(Workout) { launchSingleTop = true} },
+            onClick = {
+                mainNavController.navigate(Workout) {
+                    launchSingleTop = true
+                    popUpTo(mainNavController.graph.startDestinationId) {
+                        inclusive = false
+                    }
+                }
+            },
         )
 
         NavigationBarItem(
             icon = { Icon(Icons.Default.FitnessCenter, contentDescription = "Exercise") },
             label = { Text("New Exercise") },
             selected = currentDestination?.hierarchy?.any { it.route == Exercise::class.java.canonicalName } == true,
-            onClick = { nav.navigate(Exercise) { launchSingleTop = true} },
+            onClick = {
+                mainNavController.navigate(Exercise) {
+                    launchSingleTop = true
+                    popUpTo(mainNavController.graph.startDestinationId) {
+                        inclusive = false
+                    }
+                }
+            },
         )
 
         NavigationBarItem(
             icon = { Icon(Icons.Default.History, contentDescription = "Log") },
             label = { Text("Log") },
             selected = currentDestination?.hierarchy?.any { it.route == Log::class.java.canonicalName } == true,
-            onClick = { nav.navigate(Log) { launchSingleTop = true } },
+            onClick = {
+                mainNavController.navigate(Log) {
+                    launchSingleTop = true
+                    popUpTo(mainNavController.graph.startDestinationId) {
+                        inclusive = false
+                    }
+                }
+            },
         )
 
         NavigationBarItem(
             icon = { Icon(Icons.Default.ImageAspectRatio, "Settings") },
             label = { Text("Settings") },
             selected = currentDestination?.hierarchy?.any { it.route == Settings::class.java.canonicalName } == true,
-            onClick = { nav.navigate(Settings) { launchSingleTop = true } },
+            onClick = {
+                mainNavController.navigate(Settings) {
+                    launchSingleTop = true
+                    popUpTo(mainNavController.graph.startDestinationId) {
+                        inclusive = false
+                    }
+                }
+            },
         )
-
     }
 }

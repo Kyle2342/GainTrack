@@ -81,11 +81,6 @@ fun WorkoutCard(
                         "On ${workout.date}, you trained ${workout.targetMuscle} for ${workout.lengthOfWorkout}, focusing on ${workout.styleOfTraining}.",
                         style = MaterialTheme.typography.bodyLarge
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        "Description: ${workout.description}",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
                 }
             }
         )

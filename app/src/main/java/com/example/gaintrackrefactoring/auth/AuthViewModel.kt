@@ -43,6 +43,7 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
                     val userId = db.userDao().insert(User(email = email, password = password)).toInt()
                     UserPrefs.saveUserId(app, userId)
                     isLoading = false
+                    isRegistering = false // When return shows sign in
                     clearFields()
                     onSuccess(userId)
                 }

@@ -17,14 +17,14 @@ import com.example.gaintrackrefactoring.auth.AuthViewModel
 import com.example.gaintrackrefactoring.UserPrefs
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
+import com.example.gaintrackrefactoring.exercise.ExerciseViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
-fun NavGraphBuilder.authGraph(navController: NavHostController) {
+fun NavGraphBuilder.authGraph(appNavController: NavHostController) {
+
     composable<Auth> {
         val context = LocalContext.current
-        val viewModel: AuthViewModel = viewModel(
-            viewModelStoreOwner = context as ComponentActivity
-        )
+        val authViewModel: AuthViewModel = viewModel(viewModelStoreOwner = context as ComponentActivity)
 
         Scaffold(
             topBar = {
@@ -38,16 +38,19 @@ fun NavGraphBuilder.authGraph(navController: NavHostController) {
                     )
                 )
             }
-        ) { innerPadding ->
+        ) { pv ->
             AuthScreen(
-                viewModel = viewModel,
-                onLoginSuccess = { userId ->
+                viewModel = authViewModel,
+                onLoginSuccess =
+                { userId ->
                     UserPrefs.saveUserId(context, userId)
-                    navController.navigate(Main) {
-                        popUpTo(Auth) { inclusive = true }
+
+                    appNavController.navigate(Main)
+                    {
+                        popUpTo(Auth) { inclusive = true }  // Remove all destinations up to and including the Auth screen.
                     }
                 },
-                modifier = Modifier.padding(innerPadding)
+                modifier = Modifier.padding(pv)
             )
         }
     }

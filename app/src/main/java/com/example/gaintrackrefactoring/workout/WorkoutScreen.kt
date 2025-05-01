@@ -32,10 +32,9 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun WorkoutScreen(
     viewModel: WorkoutViewModel,
-
 ) {
     // to handle moving focus between TextFields
-    val (dateTf, targetMuscleTf, lengthOfWorkoutTf, styleOfTrainingTf, descriptionTf) = remember { FocusRequester.createRefs() }
+    val (dateTf, targetMuscleTf, lengthOfWorkoutTf, styleOfTrainingTf) = remember { FocusRequester.createRefs() }
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
 
@@ -84,7 +83,7 @@ fun WorkoutScreen(
             OutlinedTextField(
                 value = viewModel.targetMuscle,
                 onValueChange = { viewModel.targetMuscle = it },
-                placeholder = { Text("Target Muscle(s)") },
+                placeholder = { Text("e.g. Back, Chest, Arms") },
                 singleLine = true,
                 modifier = Modifier.padding(16.dp).focusRequester(targetMuscleTf),
                 label = { Text("Target Muscle(s)") },
@@ -98,7 +97,7 @@ fun WorkoutScreen(
             OutlinedTextField(
                 value = viewModel.lengthOfWorkout,
                 onValueChange = { viewModel.lengthOfWorkout = it },
-                placeholder = { Text("Length of Workout") },
+                placeholder = { Text("e.g. 1:30, 1 hour, 30 mins") },
                 singleLine = true,
                 modifier = Modifier.padding(16.dp).focusRequester(lengthOfWorkoutTf),
                 label = { Text("Length of Workout") },
@@ -117,25 +116,14 @@ fun WorkoutScreen(
                 modifier = Modifier.padding(16.dp).focusRequester(styleOfTrainingTf),
                 label = { Text("Style of Training") },
                 keyboardOptions = KeyboardOptions(
-                    imeAction = ImeAction.Next,
-                    keyboardType = KeyboardType.Text
-                ),
-                keyboardActions = KeyboardActions(onNext = { descriptionTf.requestFocus() })
-            )
-
-            OutlinedTextField(
-                value = viewModel.description,
-                onValueChange = { viewModel.description = it },
-                placeholder = { Text("Description") },
-                singleLine = true,
-                modifier = Modifier.padding(16.dp).focusRequester(descriptionTf),
-                label = { Text("Description") },
-                keyboardOptions = KeyboardOptions(
                     imeAction = ImeAction.Done,
                     keyboardType = KeyboardType.Text
                 ),
-                keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() })
+                keyboardActions = KeyboardActions(
+                    onDone = { keyboardController?.hide() }
+                )
             )
+
 
             Button(
                 onClick = {
@@ -143,16 +131,16 @@ fun WorkoutScreen(
                     viewModel.addWorkout()
                     }
                 },
-                modifier = Modifier.padding(14.dp)
+                modifier = Modifier.padding(16.dp)
             ) {
                 Text("Add")
             }
 
             viewModel.errorMessage?.let {
                 Text(
-                    "Error: $it",
+                    it,
                     color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(14.dp),
+                    modifier = Modifier.padding(16.dp),
                 )
             }
 

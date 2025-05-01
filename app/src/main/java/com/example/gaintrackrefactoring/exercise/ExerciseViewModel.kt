@@ -15,7 +15,9 @@ import kotlin.String
 
 class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
 
-    private val currentUserId = UserPrefs.getUserId(app)
+    private val currentUserId: Int
+        get() = UserPrefs.getUserId(getApplication())
+
     private val db = DatabaseProvider.getDatabase(app)
 
     // UI input states

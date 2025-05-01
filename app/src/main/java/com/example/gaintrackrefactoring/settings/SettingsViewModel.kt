@@ -13,7 +13,9 @@ import kotlinx.coroutines.launch
 class SettingsViewModel(app: Application) : AndroidViewModel(app) {
 
 
-    private val currentUserId = UserPrefs.getUserId(app)
+    private val currentUserId: Int
+        get() = UserPrefs.getUserId(getApplication())
+
     private val db = DatabaseProvider.getDatabase(app)
     // Loading
     var isLoading by mutableStateOf(false)
@@ -36,6 +38,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
             isLoading = false
         }
     }
+
 
 
 

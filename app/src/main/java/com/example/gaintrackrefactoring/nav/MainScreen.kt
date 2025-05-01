@@ -1,5 +1,6 @@
 package com.example.gaintrackrefactoring.nav
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
@@ -10,8 +11,9 @@ import androidx.navigation.compose.rememberNavController
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
-fun MainScreen(mainOrAuthNav: NavHostController) {
-    val navController = rememberNavController()
+fun MainScreen(appNavController: NavHostController) {
+    val mainNavController = rememberNavController()
+
 
     Scaffold(
         topBar = {
@@ -26,8 +28,8 @@ fun MainScreen(mainOrAuthNav: NavHostController) {
             )
         },
 
-        bottomBar = { BottomBar(navController) }
-    ) { innerPadding ->
-        InnerNavGraph(navController, mainOrAuthNav, Modifier.padding(innerPadding))
+        bottomBar = { BottomBar(mainNavController = mainNavController) }
+    ) { pv ->
+        MainNavGraph(mainNavController = mainNavController, appNavController = appNavController, modifier = Modifier.padding(pv))
     }
 }

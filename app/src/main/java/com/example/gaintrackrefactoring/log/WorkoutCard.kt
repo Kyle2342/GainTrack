@@ -54,7 +54,7 @@ fun WorkoutCard(
                 }
             },
             dismissButton = {
-                Button(onClick = { showDialog = false }) {
+                Button(onClick = { showDialog = false }, ) {
                     Text("Cancel")
                 }
             },
