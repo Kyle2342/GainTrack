@@ -12,12 +12,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
-import com.example.gaintrackrefactoring.auth.AuthScreen
-import com.example.gaintrackrefactoring.auth.AuthViewModel
-import com.example.gaintrackrefactoring.UserPrefs
+import com.example.gaintrackrefactoring.ui.auth.AuthScreen
+import com.example.gaintrackrefactoring.ui.auth.AuthViewModel
+import com.example.gaintrackrefactoring.data.UserPrefs
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
-import com.example.gaintrackrefactoring.exercise.ExerciseViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 fun NavGraphBuilder.authGraph(appNavController: NavHostController) {

@@ -7,23 +7,19 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.example.gaintrackrefactoring.workout.WorkoutScreen
-import com.example.gaintrackrefactoring.workout.WorkoutViewModel
+import com.example.gaintrackrefactoring.ui.workout.WorkoutScreen
+import com.example.gaintrackrefactoring.ui.workout.WorkoutViewModel
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.ExperimentalComposeUiApi
-import com.example.gaintrackrefactoring.UserPrefs
-import com.example.gaintrackrefactoring.exercise.ExerciseScreen
-import com.example.gaintrackrefactoring.exercise.ExerciseViewModel
-import com.example.gaintrackrefactoring.log.LogScreen
-import com.example.gaintrackrefactoring.log.LogViewModel
-import com.example.gaintrackrefactoring.settings.SettingsScreen
-import com.example.gaintrackrefactoring.settings.SettingsViewModel
+import com.example.gaintrackrefactoring.data.UserPrefs
+import com.example.gaintrackrefactoring.ui.exercise.ExerciseScreen
+import com.example.gaintrackrefactoring.ui.exercise.ExerciseViewModel
+import com.example.gaintrackrefactoring.ui.log.LogScreen
+import com.example.gaintrackrefactoring.ui.log.LogViewModel
+import com.example.gaintrackrefactoring.ui.settings.SettingsScreen
+import com.example.gaintrackrefactoring.ui.settings.SettingsViewModel
 
 @OptIn(ExperimentalComposeUiApi::class)
 @ExperimentalFoundationApi
