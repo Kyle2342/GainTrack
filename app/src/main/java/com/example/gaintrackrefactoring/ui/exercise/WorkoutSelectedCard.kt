@@ -20,6 +20,8 @@ fun WorkoutSelectedCard(
     onClick: (Workout) -> Unit,
     isWorkoutSelected: (Workout) -> Boolean
 ) {
+
+
     ElevatedCard(
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),

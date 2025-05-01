@@ -10,7 +10,6 @@ import com.example.gaintrackrefactoring.data.DatabaseProvider
 import com.example.gaintrackrefactoring.data.UserPrefs
 import com.example.gaintrackrefactoring.data.exercise.Exercise
 import com.example.gaintrackrefactoring.data.workout.Workout
-
 import kotlinx.coroutines.launch
 import kotlin.String
 
@@ -56,7 +55,7 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
             isLoading = true
             // Collect updates from the database using a Flow
             // This will automatically trigger when the DB changes
-            db.workoutDao().getWorkoutsByUserId(currentUserId)
+            db.workoutDao().getWorkoutsByUserIdOrderedByDate(currentUserId)
                 .collect { workoutList ->
                     workouts = workoutList
                 }
@@ -89,7 +88,12 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
 
 
     fun onClick(selectedWorkout: Workout) {
-        workout = selectedWorkout
+        if(workout == selectedWorkout) {
+            workout = null
+        }
+        else {
+            workout = selectedWorkout
+        }
     }
 
 

@@ -30,8 +30,7 @@ interface WorkoutDao {
     @Query("SELECT date FROM workouts WHERE id = :id")
     suspend fun getDateById(id: Int): String
 
-
-
-
-
+    // Sorts Workouts by date
+    @Query("SELECT * FROM workouts WHERE userId = :userId ORDER BY date")
+    fun getWorkoutsByUserIdOrderedByDate(userId: Int): Flow<List<Workout>>
 }

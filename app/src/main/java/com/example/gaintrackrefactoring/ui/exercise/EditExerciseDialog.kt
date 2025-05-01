@@ -36,6 +36,7 @@ fun EditExerciseDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
+            keyboardController?.hide()
             Button(onClick = {
                 val parsedSets = sets.toIntOrNull()
                 val parsedReps = reps.toIntOrNull()

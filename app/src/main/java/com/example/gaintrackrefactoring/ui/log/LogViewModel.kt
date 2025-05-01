@@ -42,7 +42,7 @@ class LogViewModel(app: Application) : AndroidViewModel(app) {
             isLoading = true
             // Collect updates from the database using a Flow
             // This will automatically trigger when the DB changes
-            db.workoutDao().getWorkoutsByUserId(currentUserId)
+            db.workoutDao().getWorkoutsByUserIdOrderedByDate(currentUserId)
                 .collect { workoutList ->
                     workouts = workoutList
                 }
@@ -53,14 +53,20 @@ class LogViewModel(app: Application) : AndroidViewModel(app) {
 
 
     fun onClick(workout: Workout) {
-        workoutDay = workout
-        viewModelScope.launch {
-            isLoading = true
-            db.exerciseDao().getExercisesForUserWorkout(workout.id, currentUserId)
-                .collect { exerciseList ->
-                    exercises = exerciseList
-                }
-            isLoading = false
+        if(workoutDay == workout) {
+            workoutDay = null
+
+        }
+        else {
+            workoutDay = workout
+            viewModelScope.launch {
+                isLoading = true
+                db.exerciseDao().getExercisesForUserWorkout(workout.id, currentUserId)
+                    .collect { exerciseList ->
+                        exercises = exerciseList
+                    }
+                isLoading = false
+            }
         }
     }
 

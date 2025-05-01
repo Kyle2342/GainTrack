@@ -1,6 +1,7 @@
 package com.example.gaintrackrefactoring.ui.workout
 
 import android.app.Application
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -129,14 +130,38 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
             errorMessage = "Please enter the workout date."
             return false
         }
-        if (!isValidDateFormat(date)) {
+
+        // Check date format
+        val regex = """^\d{2}-\d{2}-\d{4}$""".toRegex()
+        if (!regex.matches(date)) {
             errorMessage = "Date format is incorrect. Use MM-DD-YYYY."
+            return false
+        }
+
+        // Parse and validate date components
+        val parts = date.split("-")
+        val month = parts[0].toIntOrNull()
+        val day = parts[1].toIntOrNull()
+        val year = parts[2].toIntOrNull()
+
+        if (month == null || month < 1 || month > 12) {
+            errorMessage = "Invalid Month"
+            return false
+        }
+
+        if (day == null || day < 1 || day > 31) {
+            errorMessage = "Invalid Day"
+            return false
+        }
+
+        if (year == null || year < 1900 || year > 2100) {
+            errorMessage = "Invalid Year"
             return false
         }
 
         // Validate target muscle
         if (targetMuscle.isBlank()) {
-            errorMessage = "Please specify at least one target muscle."
+            errorMessage = "Specify at least one target muscle."
             return false
         }
         if (!isValidTargetMuscle(targetMuscle)) {
@@ -165,15 +190,10 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
             return false
         }
 
-        // Description is optional
+        // No errors
         return true
     }
 
-
-    fun isValidDateFormat(date: String): Boolean {
-        val regex = """^\d{2}-\d{2}-\d{4}$""".toRegex()
-        return regex.matches(date)
-    }
 
     fun isValidLength(length: String): Boolean {
         val trimmed = length.trim()
@@ -191,5 +211,8 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
         val trimmed = style.lowercase().trim()
         return trimmed in validTrainingStyles
     }
+
+
+
 
 }

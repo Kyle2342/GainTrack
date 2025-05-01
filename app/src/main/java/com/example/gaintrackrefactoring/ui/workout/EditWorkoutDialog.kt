@@ -11,8 +11,17 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 import com.example.gaintrackrefactoring.data.workout.Workout
 
+// Valid options for target muscles and training styles (defined at top level)
+private val validMuscles = listOf(
+    "arms", "back", "chest", "legs", "shoulders", "core", "glutes", "calves"
+).map { it.lowercase() }
+
+private val validTrainingStyles = listOf(
+    "strength", "hypertrophy", "endurance", "power", "mobility", "cardio"
+).map { it.lowercase() }
 
 @Composable
 fun EditWorkoutDialog(
@@ -24,7 +33,7 @@ fun EditWorkoutDialog(
     var targetMuscle by remember { mutableStateOf(workout.targetMuscle) }
     var lengthOfWorkout by remember { mutableStateOf(workout.lengthOfWorkout) }
     var styleOfTraining by remember { mutableStateOf(workout.styleOfTraining) }
-    //var description by remember { mutableStateOf(workout.description) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
 
     val (dateTf, targetMuscleTf, lengthOfWorkoutTf, styleOfTrainingTf) = remember { FocusRequester.createRefs() }
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -36,19 +45,20 @@ fun EditWorkoutDialog(
     AlertDialog(
         onDismissRequest = { onDismiss() },
         confirmButton = {
-
-            keyboardController?.hide()
-
             Button(onClick = {
-
                 val updatedWorkout = workout.copy(
                     date = date,
                     targetMuscle = targetMuscle,
                     lengthOfWorkout = lengthOfWorkout,
-                    styleOfTraining = styleOfTraining,
+                    styleOfTraining = styleOfTraining
                 )
 
-                onSave(updatedWorkout)
+                val validationError = validateInputs(updatedWorkout)
+                if (validationError == null) {
+                    onSave(updatedWorkout)
+                } else {
+                    errorMessage = validationError
+                }
             }) {
                 Text("Save")
             }
@@ -65,11 +75,21 @@ fun EditWorkoutDialog(
             }
         },
         title = { Text("Edit Workout") },
-
         text = {
             Column(
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                // Display error message if present
+                errorMessage?.let {
+                    Text(
+                        text = it,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(bottom = 8.dp)
+                    )
+                }
+
                 OutlinedTextField(
                     value = date,
                     onValueChange = { date = it },
@@ -82,7 +102,6 @@ fun EditWorkoutDialog(
                         keyboardType = KeyboardType.Text
                     ),
                     keyboardActions = KeyboardActions(onNext = { targetMuscleTf.requestFocus() })
-
                 )
 
                 OutlinedTextField(
@@ -128,18 +147,84 @@ fun EditWorkoutDialog(
                         onDone = { keyboardController?.hide() }
                     )
                 )
-
-
-                /*
-                OutlinedTextField(
-                    value = description,
-                    onValueChange = { description = it },
-                    label = { Text("Description") },
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                 */
             }
         }
     )
+}
+
+// Validation function (returns error message or null if valid)
+private fun validateInputs(workout: Workout): String? {
+    // Validate date
+    if (workout.date.isBlank()) {
+        return "Please enter the workout date."
+    }
+
+    // Check date format
+    val regex = """^\d{2}-\d{2}-\d{4}$""".toRegex()
+    if (!regex.matches(workout.date)) {
+        return "Date format is incorrect. Use MM-DD-YYYY."
+    }
+
+    // Parse and validate date components
+    val parts = workout.date.split("-")
+    val month = parts[0].toIntOrNull()
+    val day = parts[1].toIntOrNull()
+    val year = parts[2].toIntOrNull()
+
+    if (month == null || month < 1 || month > 12) {
+        return "Month must be between 01 and 12."
+    }
+
+    if (day == null || day < 1 || day > 31) {
+        return "Day must be between 01 and 31."
+    }
+
+    if (year == null || year < 1900 || year > 2100) {
+        return "Year must be between 1900 and 2100."
+    }
+
+    // Validate target muscle
+    if (workout.targetMuscle.isBlank()) {
+        return "Please specify at least one target muscle."
+    }
+    if (!isValidTargetMuscle(workout.targetMuscle)) {
+        return "Invalid muscle group(s). (Separate with commas)."
+    }
+
+    // Validate length of workout
+    if (workout.lengthOfWorkout.isBlank()) {
+        return "Please enter the workout duration."
+    }
+    if (!isValidLength(workout.lengthOfWorkout)) {
+        return "Duration format is invalid."
+    }
+
+    // Validate style of training
+    if (workout.styleOfTraining.isBlank()) {
+        return "Please specify the training style."
+    }
+    if (!isValidTrainingStyle(workout.styleOfTraining)) {
+        return "Invalid training style."
+    }
+
+    // No errors
+    return null
+}
+
+
+private fun isValidLength(length: String): Boolean {
+    val trimmed = length.trim()
+    val withUnits = Regex("""^\d+\s*(min|mins|minutes|hr|hrs|hour|hours)$""", RegexOption.IGNORE_CASE)
+    val timeFormat = Regex("""^\d{1,2}:\d{2}$""")
+    return withUnits.matches(trimmed) || timeFormat.matches(trimmed)
+}
+
+private fun isValidTargetMuscle(muscles: String): Boolean {
+    val muscleList = muscles.lowercase().split(",").map { it.trim() }.filter { it.isNotEmpty() }
+    return muscleList.isNotEmpty() && muscleList.all { it in validMuscles }
+}
+
+private fun isValidTrainingStyle(style: String): Boolean {
+    val trimmed = style.lowercase().trim()
+    return trimmed in validTrainingStyles
 }

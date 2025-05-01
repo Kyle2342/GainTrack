@@ -27,7 +27,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.items
-
+import kotlin.String
 
 
 @Composable
@@ -129,7 +129,7 @@ fun WorkoutScreen(
             Button(
                 onClick = {
                     if (viewModel.validateInputs()) {
-                    viewModel.addWorkout()
+                        viewModel.addWorkout()
                     }
                 },
                 modifier = Modifier.padding(16.dp)
