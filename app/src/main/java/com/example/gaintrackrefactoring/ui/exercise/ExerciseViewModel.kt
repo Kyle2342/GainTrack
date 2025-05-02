@@ -10,6 +10,7 @@ import com.example.gaintrackrefactoring.data.DatabaseProvider
 import com.example.gaintrackrefactoring.data.UserPrefs
 import com.example.gaintrackrefactoring.data.exercise.Exercise
 import com.example.gaintrackrefactoring.data.workout.Workout
+import com.example.gaintrackrefactoring.worker.NotificationHelper
 import kotlinx.coroutines.launch
 import kotlin.String
 
@@ -58,8 +59,8 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
             db.workoutDao().getWorkoutsByUserIdOrderedByDate(currentUserId)
                 .collect { workoutList ->
                     workouts = workoutList
+                    isLoading = false
                 }
-            isLoading = false
         }
     }
     fun fetchExercises() {
@@ -70,8 +71,8 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
             db.exerciseDao().getAllExercisesForUser(currentUserId)
                 .collect { exerciseList ->
                     exercises = exerciseList.reversed()
+                    isLoading = false
                 }
-            isLoading = false
         }
     }
 
@@ -165,6 +166,14 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             isLoading = true
             db.exerciseDao().insert(newExercise)
+            val workoutDate = workoutIDToDate(newExercise.workoutId)
+            // Show notification for added exercise
+            NotificationHelper.showExerciseNotification(
+                context = getApplication(),
+                exercise = newExercise,
+                action = NotificationHelper.ExerciseAction.ADDED,
+                workoutDate = workoutDate
+            )
             isLoading = false
         }
         clearInputs()
@@ -175,6 +184,14 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             isLoading = true
             db.exerciseDao().delete(exercise)
+            val workoutDate = workoutIDToDate(exercise.workoutId)
+            // Show notification for deleted exercise
+            NotificationHelper.showExerciseNotification(
+                context = getApplication(),
+                exercise = exercise,
+                action = NotificationHelper.ExerciseAction.DELETED,
+                workoutDate = workoutDate
+            )
             isLoading = false
         }
     }
@@ -189,6 +206,14 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             isLoading = true
             db.exerciseDao().update(updatedExercise)
+            // Show notification for updated exercise
+            val workoutDate = workoutIDToDate(updatedExercise.workoutId)
+            NotificationHelper.showExerciseNotification(
+                context = getApplication(),
+                exercise = updatedExercise,
+                action = NotificationHelper.ExerciseAction.EDITED,
+                workoutDate = workoutDate
+            )
             isLoading = false
         }
     }

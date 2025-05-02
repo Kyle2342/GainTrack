@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.gaintrackrefactoring.data.DatabaseProvider
 import com.example.gaintrackrefactoring.data.UserPrefs
 import com.example.gaintrackrefactoring.data.workout.Workout
+import com.example.gaintrackrefactoring.worker.NotificationHelper
 import kotlinx.coroutines.launch
 
 class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
@@ -54,8 +55,8 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
             db.workoutDao().getWorkoutsByUserId(currentUserId)
                 .collect { workoutList ->
                     workouts = workoutList.reversed()
+                    isLoading = false
                 }
-            isLoading = false
         }
     }
 
@@ -82,6 +83,11 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
             isLoading = true
             db.workoutDao().insert(newWorkout)
             fetchWorkouts()
+            NotificationHelper.showWorkoutNotification(
+                context = getApplication(),
+                workout = newWorkout,
+                action = NotificationHelper.WorkoutAction.ADDED
+            )
             isLoading = false
         }
         clearInputs()
@@ -92,6 +98,11 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             isLoading = true
             db.workoutDao().delete(workout)
+            NotificationHelper.showWorkoutNotification(
+                context = getApplication(),
+                workout = workout,
+                action = NotificationHelper.WorkoutAction.DELETED
+            )
             isLoading = false
         }
     }
@@ -106,10 +117,14 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             isLoading = true
             db.workoutDao().update(updatedWorkout)
+            NotificationHelper.showWorkoutNotification(
+                context = getApplication(),
+                workout = updatedWorkout,
+                action = NotificationHelper.WorkoutAction.EDITED
+            )
             isLoading = false
         }
     }
-
 
     // Dialog Dismiss
     fun onDismiss(){
@@ -154,7 +169,7 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
             return false
         }
 
-        if (year == null || year < 1900 || year > 2100) {
+        if (year == null || year < 2020 || year > 2025) {
             errorMessage = "Invalid Year"
             return false
         }

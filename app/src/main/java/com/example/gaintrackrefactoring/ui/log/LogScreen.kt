@@ -1,5 +1,6 @@
 package com.example.gaintrackrefactoring.ui.log
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
@@ -113,6 +114,17 @@ fun LogScreen(
                 onDismiss = viewModel::onDismiss,
                 onSave = viewModel::onSave
             )
+        }
+
+        if (viewModel.isLoading) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background.copy(alpha = 0.7f)),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
         }
     }
 }

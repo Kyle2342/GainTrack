@@ -1,5 +1,6 @@
 package com.example.gaintrackrefactoring.ui.workout
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -27,7 +28,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.items
-import kotlin.String
+import androidx.compose.material3.CircularProgressIndicator
 
 
 @Composable
@@ -171,6 +172,16 @@ fun WorkoutScreen(
                     onDismiss = viewModel::onDismiss,
                     onSave = viewModel::onSave
                 )
+            }
+        }
+        if (viewModel.isLoading) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background.copy(alpha = 0.7f)),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
             }
         }
     }
