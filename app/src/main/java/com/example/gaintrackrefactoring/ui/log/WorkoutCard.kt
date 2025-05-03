@@ -61,7 +61,8 @@ fun WorkoutCard(
             text = {
                 Text(
                     "Are you sure you want to delete this workout?",
-                    style = MaterialTheme.typography.titleLarge
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onPrimary
                 )
             }
         )
@@ -70,12 +71,8 @@ fun WorkoutCard(
     ElevatedCard(
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isWorkoutSelected(workout)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface
-        ),
-        modifier = Modifier
-            .padding(16.dp)
-            .clickable { onClick(workout) }
+        colors = CardDefaults.cardColors(containerColor = if (isWorkoutSelected(workout)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface),
+        modifier = Modifier.padding(16.dp).clickable { onClick(workout) }
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -101,16 +98,14 @@ fun WorkoutCard(
             ) {
                 Button(
                     onClick = { onEdit(workout) },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary, contentColor = MaterialTheme.colorScheme.onSecondary),
                     modifier = Modifier.padding(top = 8.dp, end = 8.dp)
                 ) {
                     Text("Edit")
                 }
                 Button(
                     onClick = { showDialog = true },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError,
-                    ),
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError,),
                     modifier = Modifier.padding(top = 8.dp)
                 ) {
                     Text("Delete")

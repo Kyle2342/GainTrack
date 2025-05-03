@@ -30,7 +30,7 @@ fun SettingsScreen(
                 viewModel.onLogout()
                 onLogout()
             },
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary, contentColor = MaterialTheme.colorScheme.onSecondary),
             modifier = Modifier.padding(16.dp)
         ) {
             Text("Logout", modifier = Modifier.padding(16.dp))
@@ -41,10 +41,10 @@ fun SettingsScreen(
                 viewModel.onDelete()
                 onLogout()
             },
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError),
             modifier = Modifier.padding(16.dp)
         ) {
-            Text("Delete Account", color = MaterialTheme.colorScheme.onError, modifier = Modifier.padding(16.dp))
+            Text("Delete Account", modifier = Modifier.padding(16.dp))
         }
 
     }

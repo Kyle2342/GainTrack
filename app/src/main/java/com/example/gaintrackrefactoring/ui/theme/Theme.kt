@@ -12,15 +12,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
+    primary = GreenPrimary,         // Brightest green for highlights
+    secondary = GreenSurface,       // Mid-tone green for accents
+    tertiary = GreenDark,           // Deep green for extra contrast
+    onPrimary = PureWhite,
+    onSecondary = PureWhite,
+    onTertiary = PureWhite,
+    error = DarkRed,             // Dark red (hex for DarkRed)
+    onError = PureWhite
+    )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = GreenPrimary,         // Brightest green for highlights
+    secondary = GreenSurface,       // Mid-tone green for accents
+    tertiary = GreenDark,           // Deep green for extra contrast
+    onPrimary = PureBlack,
+    onSecondary = PureBlack,
+    onTertiary = PureBlack,
+    onError = PureBlack,
+    surface = SoftGreen,
+    background = SoftHintGreen
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),

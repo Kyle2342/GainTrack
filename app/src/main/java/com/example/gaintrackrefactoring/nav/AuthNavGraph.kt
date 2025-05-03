@@ -1,6 +1,8 @@
 package com.example.gaintrackrefactoring.nav
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -17,6 +19,10 @@ import com.example.gaintrackrefactoring.ui.auth.AuthViewModel
 import com.example.gaintrackrefactoring.data.UserPrefs
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import com.example.gaintrackrefactoring.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 fun NavGraphBuilder.authGraph(appNavController: NavHostController) {
@@ -28,7 +34,19 @@ fun NavGraphBuilder.authGraph(appNavController: NavHostController) {
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text("GainTrack") },
+                    title = {
+                        Row {
+                            Image(
+                                painter = painterResource(id = R.drawable.gaintrack_logo),
+                                contentDescription = "GainTrack Logo",
+                                modifier = Modifier.size(32.dp)
+                            )
+                            Text(
+                                text = "GainTrack",
+                                modifier = Modifier.padding(start = 8.dp)
+                            )
+                        }
+                    },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.primary,
                         titleContentColor = MaterialTheme.colorScheme.onPrimary,

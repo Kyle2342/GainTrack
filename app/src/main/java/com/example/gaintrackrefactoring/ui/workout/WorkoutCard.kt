@@ -45,8 +45,8 @@ fun WorkoutCard(
                 Button(
                     onClick = { showDeleteDialog = false },
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.secondary,
-                        contentColor = MaterialTheme.colorScheme.onSecondary
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
                     )
                 ) {
                     Text("Cancel")
@@ -55,7 +55,7 @@ fun WorkoutCard(
             text = {
                 Text(
                     "Are you sure you want to delete this workout?",
-                    style = MaterialTheme.typography.titleLarge
+                    style = MaterialTheme.typography.titleLarge,
                 )
             }
         )
@@ -92,7 +92,10 @@ fun WorkoutCard(
         modifier = Modifier
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .fillMaxWidth()
-            .clickable { showInfoDialog = true }
+            .clickable { showInfoDialog = true },
+        colors = CardDefaults.elevatedCardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        )
     ) {
         Row(
             modifier = Modifier
@@ -115,7 +118,7 @@ fun WorkoutCard(
                 Text(
                     text = workout.targetMuscle,
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
 

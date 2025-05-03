@@ -147,7 +147,7 @@ fun ExerciseScreen(
 
                     LazyRow {
                         items(viewModel.workouts) { workout ->
-                            WorkoutSelectedCard(
+                            WorkoutCard(
                                 workout = workout,
                                 onClick = viewModel::onClick,
                                 isWorkoutSelected = viewModel::isWorkoutSelected

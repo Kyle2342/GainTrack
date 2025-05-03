@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.sp
 import com.example.gaintrackrefactoring.data.workout.Workout
 
 @Composable
-fun WorkoutSelectedCard(
+fun WorkoutCard(
     workout: Workout,
     onClick: (Workout) -> Unit,
     isWorkoutSelected: (Workout) -> Boolean

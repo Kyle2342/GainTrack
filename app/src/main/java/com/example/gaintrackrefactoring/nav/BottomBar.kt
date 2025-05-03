@@ -5,6 +5,7 @@ import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.ImageAspectRatio
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
@@ -18,7 +19,12 @@ fun BottomBar(mainNavController: NavHostController) {
     val backStackEntry = mainNavController.currentBackStackEntryAsState().value
     val currentDestination = backStackEntry?.destination
 
-    NavigationBar {
+    NavigationBar(
+        containerColor = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary
+    ) {
+
+
         NavigationBarItem(
             icon = { Icon(Icons.Default.FitnessCenter, contentDescription = "Workout") },
             label = { Text("New Workout") },

@@ -63,12 +63,10 @@ fun ExerciseCard(
         modifier = Modifier
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .fillMaxWidth()
-            .clickable { /* Future action */ }
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable { /* Future action */ }
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -78,17 +76,19 @@ fun ExerciseCard(
 
                 Text(
                     text = "${exercise.name} on $date" ,
-                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp),
                     color = MaterialTheme.colorScheme.onSurface
                 )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
                     text = "${exercise.sets}×${exercise.reps}×${exercise.weight} lb",
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.sp),
+                    color = MaterialTheme.colorScheme.onSurface
                 )
+
+
             }
             // Right side: Buttons
             Row {
