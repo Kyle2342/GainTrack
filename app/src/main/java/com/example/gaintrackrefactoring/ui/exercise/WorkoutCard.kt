@@ -25,21 +25,13 @@ fun WorkoutCard(
     ElevatedCard(
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isWorkoutSelected(workout)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface
-        ),
-        modifier = Modifier
-            .padding(horizontal = 16.dp)
-            .fillMaxWidth()
-            .clickable { onClick(workout) }
+        colors = CardDefaults.cardColors(containerColor = if (isWorkoutSelected(workout)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface),
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth().clickable { onClick(workout) }
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
+            ) {
             Text(
                 text = workout.date,
                 fontSize = 20.sp,
@@ -49,6 +41,7 @@ fun WorkoutCard(
                 text = workout.targetMuscle,
                 fontSize = 16.sp,
                 style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(top = 6.dp)
             )
         }
 

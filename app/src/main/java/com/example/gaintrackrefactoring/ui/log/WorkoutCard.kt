@@ -72,7 +72,7 @@ fun WorkoutCard(
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),
         colors = CardDefaults.cardColors(containerColor = if (isWorkoutSelected(workout)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface),
-        modifier = Modifier.padding(16.dp).clickable { onClick(workout) }
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).clickable { onClick(workout) }
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -82,12 +82,14 @@ fun WorkoutCard(
                 text = workout.date,
                 fontSize = 24.sp,
                 style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onPrimary
             )
             Text(
                 text = workout.targetMuscle,
                 fontSize = 20.sp,
                 style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(top = 8.dp)
+                color = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier.padding(top = 6.dp)
             )
 
 
