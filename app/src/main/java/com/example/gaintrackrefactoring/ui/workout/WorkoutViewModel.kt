@@ -35,11 +35,11 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
 
     // Valid options for target muscles and training styles
     val validMuscles = listOf(
-        "arms", "back", "chest", "legs", "shoulders", "core", "glutes", "calves"
+        "neck", "traps", "shoulders", "front deltoid", "side deltoid", "rear deltoid", "rotator cuff", "arms", "biceps", "triceps", "forearms", "chest", "upper chest", "lower chest", "serratus", "back", "upper back", "mid back", "lower back", "lats", "rhomboids", "erector spinae", "core", "abs", "obliques", "transverse abdominis", "glutes", "gluteus maximus", "gluteus medius", "gluteus minimus", "hip flexors", "legs", "quads", "hamstrings", "adductors", "abductors", "calves", "tibialis anterior"
     ).map { it.lowercase() }
 
     val validTrainingStyles = listOf(
-        "strength", "hypertrophy", "endurance", "power", "mobility", "cardio"
+        "strength", "hypertrophy", "endurance", "powerlifting", "bodybuilding", "olympic lifting", "circuit training", "high intensity interval training", "low intensity steady state", "crossfit", "functional training", "calisthenics", "plyometrics", "mobility", "flexibility", "yoga", "pilates", "core training", "rehabilitation", "sport-specific", "cardio", "strongman", "metabolic conditioning", "powerbuilding", "tabata", "resistance bands", "bodyweight training", "machine-based training", "free weight training", "kettlebell training", "suspension training"
     ).map { it.lowercase() }
 
 
@@ -142,14 +142,14 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
 
         // Validate date
         if (date.isBlank()) {
-            errorMessage = "Please enter the workout date."
+            errorMessage = "Please enter a workout date."
             return false
         }
 
         // Check date format
         val regex = """^\d{2}-\d{2}-\d{4}$""".toRegex()
         if (!regex.matches(date)) {
-            errorMessage = "Date format is incorrect. Use MM-DD-YYYY."
+            errorMessage = "Date must be in MM-DD-YYYY format."
             return false
         }
 
@@ -160,27 +160,27 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
         val year = parts[2].toIntOrNull()
 
         if (month == null || month < 1 || month > 12) {
-            errorMessage = "Invalid Month"
+            errorMessage = "Month must be between 01 and 12."
             return false
         }
 
         if (day == null || day < 1 || day > 31) {
-            errorMessage = "Invalid Day"
+            errorMessage = "Day must be between 01 and 31."
             return false
         }
 
-        if (year == null || year < 2020 || year > 2025) {
-            errorMessage = "Invalid Year"
+        if (year == null || year < 2020 || year > 2030) {
+            errorMessage = "Year must be between 2020 and 2030."
             return false
         }
 
         // Validate target muscle
         if (targetMuscle.isBlank()) {
-            errorMessage = "Specify at least one target muscle."
+            errorMessage = "Please specify at least one target muscle."
             return false
         }
         if (!isValidTargetMuscle(targetMuscle)) {
-            errorMessage = "Invalid muscle group(s). (Separate with commas)."
+            errorMessage = "Enter valid muscle groups, separated by commas."
             return false
         }
 
@@ -190,18 +190,18 @@ class WorkoutViewModel(app: Application) : AndroidViewModel(app) {
             return false
         }
         if (!isValidLength(lengthOfWorkout)) {
-            errorMessage = "Duration format is invalid."
+            errorMessage = "Workout duration format is invalid."
             return false
         }
 
         // Validate style of training
         if (styleOfTraining.isBlank()) {
-            errorMessage = "Please specify the training style."
+            errorMessage = "Please enter the style of training."
             return false
         }
 
         if (!isValidTrainingStyle(styleOfTraining)) {
-            errorMessage = "Invalid training style."
+            errorMessage = "Style of training is not recognized."
             return false
         }
 

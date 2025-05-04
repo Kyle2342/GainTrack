@@ -31,8 +31,7 @@ fun ExerciseCard(
             onDismissRequest = { showDialog = false },
             confirmButton = {
                 Button(
-                    onClick = {
-                        onDelete(exercise)
+                    onClick = { onDelete(exercise)
                         showDialog = false
                     },
                     colors = ButtonDefaults.buttonColors(
@@ -44,14 +43,20 @@ fun ExerciseCard(
                 }
             },
             dismissButton = {
-                Button(onClick = { showDialog = false }) {
+                Button(
+                    onClick = { showDialog = false },
+                    colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                )) {
                     Text("Cancel")
                 }
             },
             text = {
                 Text(
                     "Are you sure you want to delete this exercise?",
-                    style = MaterialTheme.typography.titleLarge
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
         )
@@ -94,7 +99,11 @@ fun ExerciseCard(
             Row {
                 Button(
                     onClick = { onEdit(exercise) },
-                    modifier = Modifier.padding(end = 8.dp)
+                    modifier = Modifier.padding(end = 8.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
+                    )
                 ) {
                     Text("Edit")
                 }

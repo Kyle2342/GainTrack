@@ -15,14 +15,15 @@ import androidx.compose.ui.unit.dp
 import com.example.gaintrackrefactoring.data.workout.Workout
 
 // Valid options for target muscles and training styles (defined at top level)
-private val validMuscles = listOf(
-    "arms", "back", "chest", "legs", "shoulders", "core", "glutes", "calves"
+val validMuscles = listOf(
+    "neck", "traps", "shoulders", "front deltoid", "side deltoid", "rear deltoid", "rotator cuff", "arms", "biceps", "triceps", "forearms", "chest", "upper chest", "lower chest", "serratus", "back", "upper back", "mid back", "lower back", "lats", "rhomboids", "erector spinae", "core", "abs", "obliques", "transverse abdominis", "glutes", "gluteus maximus", "gluteus medius", "gluteus minimus", "hip flexors", "legs", "quads", "hamstrings", "adductors", "abductors", "calves", "tibialis anterior"
 ).map { it.lowercase() }
 
-private val validTrainingStyles = listOf(
-    "strength", "hypertrophy", "endurance", "power", "mobility", "cardio"
+val validTrainingStyles = listOf(
+    "strength", "hypertrophy", "endurance", "powerlifting", "bodybuilding", "olympic lifting", "circuit training", "high intensity interval training", "low intensity steady state", "crossfit", "functional training", "calisthenics", "plyometrics", "mobility", "flexibility", "yoga", "pilates", "core training", "rehabilitation", "sport-specific", "cardio", "strongman", "metabolic conditioning", "powerbuilding", "tabata", "resistance bands", "bodyweight training", "machine-based training", "free weight training", "kettlebell training", "suspension training"
 ).map { it.lowercase() }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditWorkoutDialog(
     workout: Workout,
@@ -85,7 +86,7 @@ fun EditWorkoutDialog(
                     Text(
                         text = it,
                         color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
                 }
@@ -97,6 +98,17 @@ fun EditWorkoutDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().focusRequester(dateTf),
                     label = { Text("Date") },
+                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.onSurface,
+                        cursorColor = MaterialTheme.colorScheme.onSurface,
+                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                        focusedPlaceholderColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurface
+                    ),
                     keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Next,
                         keyboardType = KeyboardType.Text
@@ -111,6 +123,17 @@ fun EditWorkoutDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().focusRequester(targetMuscleTf),
                     label = { Text("Target Muscle(s)") },
+                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.onSurface,
+                        cursorColor = MaterialTheme.colorScheme.onSurface,
+                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                        focusedPlaceholderColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurface
+                    ),
                     keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Next,
                         keyboardType = KeyboardType.Text
@@ -125,6 +148,17 @@ fun EditWorkoutDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().focusRequester(lengthOfWorkoutTf),
                     label = { Text("Length of Workout") },
+                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.onSurface,
+                        cursorColor = MaterialTheme.colorScheme.onSurface,
+                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                        focusedPlaceholderColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurface
+                    ),
                     keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Next,
                         keyboardType = KeyboardType.Text
@@ -139,6 +173,17 @@ fun EditWorkoutDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().focusRequester(styleOfTrainingTf),
                     label = { Text("Style of Training") },
+                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.onSurface,
+                        cursorColor = MaterialTheme.colorScheme.onSurface,
+                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                        focusedPlaceholderColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurface
+                    ),
                     keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Done,
                         keyboardType = KeyboardType.Text
@@ -156,13 +201,13 @@ fun EditWorkoutDialog(
 private fun validateInputs(workout: Workout): String? {
     // Validate date
     if (workout.date.isBlank()) {
-        return "Please enter the workout date."
+        return "Please enter a workout date."
     }
 
     // Check date format
     val regex = """^\d{2}-\d{2}-\d{4}$""".toRegex()
     if (!regex.matches(workout.date)) {
-        return "Date format is incorrect. Use MM-DD-YYYY."
+        return "Date must be in MM-DD-YYYY format."
     }
 
     // Parse and validate date components
@@ -179,8 +224,8 @@ private fun validateInputs(workout: Workout): String? {
         return "Day must be between 01 and 31."
     }
 
-    if (year == null || year < 1900 || year > 2100) {
-        return "Year must be between 1900 and 2100."
+    if (year == null || year < 2020 || year > 2030) {
+        return "Year must be between 2020 and 2030."
     }
 
     // Validate target muscle
@@ -188,7 +233,7 @@ private fun validateInputs(workout: Workout): String? {
         return "Please specify at least one target muscle."
     }
     if (!isValidTargetMuscle(workout.targetMuscle)) {
-        return "Invalid muscle group(s). (Separate with commas)."
+        return "Enter valid muscle groups, separated by commas."
     }
 
     // Validate length of workout
@@ -196,15 +241,15 @@ private fun validateInputs(workout: Workout): String? {
         return "Please enter the workout duration."
     }
     if (!isValidLength(workout.lengthOfWorkout)) {
-        return "Duration format is invalid."
+        return "Workout duration format is invalid."
     }
 
     // Validate style of training
     if (workout.styleOfTraining.isBlank()) {
-        return "Please specify the training style."
+        return "Please enter the style of training"
     }
     if (!isValidTrainingStyle(workout.styleOfTraining)) {
-        return "Invalid training style."
+        return "Style of training is not recognized."
     }
 
     // No errors

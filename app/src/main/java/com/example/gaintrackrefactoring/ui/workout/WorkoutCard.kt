@@ -56,6 +56,7 @@ fun WorkoutCard(
                 Text(
                     "Are you sure you want to delete this workout?",
                     style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
         )
@@ -73,14 +74,15 @@ fun WorkoutCard(
                 }
             },
             title = {
-                Text("Workout Summary", style = MaterialTheme.typography.titleLarge)
+                Text("Workout Summary", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onPrimary)
             },
             text = {
                 Column {
                     Text(
                         "On ${workout.date}, you trained ${workout.targetMuscle} for ${workout.lengthOfWorkout}, focusing on ${workout.styleOfTraining}.",
-                        style = MaterialTheme.typography.bodyLarge
-                    )
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        )
                 }
             }
         )

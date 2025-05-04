@@ -14,6 +14,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.gaintrackrefactoring.data.exercise.Exercise
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditExerciseDialog(
     exercise: Exercise,
@@ -43,10 +44,10 @@ fun EditExerciseDialog(
                 val parsedWeight = weight.toIntOrNull()
 
                 when {
-                    name.isBlank() -> errorMessage = "Name cannot be empty"
-                    parsedSets == null || parsedSets <= 0 -> errorMessage = "Invalid sets"
-                    parsedReps == null || parsedReps <= 0 -> errorMessage = "Invalid reps"
-                    parsedWeight == null || parsedWeight < 0 -> errorMessage = "Invalid weight"
+                    name.isBlank() -> errorMessage = "Exercise name cannot be blank."
+                    parsedSets == null || parsedSets !in 1..9 -> errorMessage = "Please enter the number of sets."
+                    parsedReps == null || parsedReps !in 1..99 -> errorMessage = "Please enter a valid number of reps."
+                    parsedWeight == null || parsedWeight < 0 || parsedWeight > 999 -> errorMessage = "Please enter a valid weight."
                     else -> {
                         onSave(exercise.copy(
                             name = name,
@@ -56,7 +57,12 @@ fun EditExerciseDialog(
                         ))
                     }
                 }
-            }) { Text("Save") }
+            },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                )
+                ) { Text("Save") }
         },
         dismissButton = {
             Button(
@@ -65,16 +71,18 @@ fun EditExerciseDialog(
                     containerColor = MaterialTheme.colorScheme.secondary,
                     contentColor = MaterialTheme.colorScheme.onSecondary
                 )
-            ) {
-                Text("Cancel")
-            }
+            ) { Text("Cancel") }
         },
-        title = { Text("Edit Exercise") },
+        title = { Text("Edit Exercise", color = MaterialTheme.colorScheme.onSurface) },
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 errorMessage?.let {
-                    Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = it,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.padding(bottom = 8.dp)
+                    )
                 }
 
                 OutlinedTextField(
@@ -84,6 +92,17 @@ fun EditExerciseDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).focusRequester(nameTf),
                     label = { Text("Exercise Name") },
+                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.onSurface,
+                        cursorColor = MaterialTheme.colorScheme.onSurface,
+                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                        focusedPlaceholderColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurface
+                    ),
                     keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Next,
                         keyboardType = KeyboardType.Text
@@ -92,7 +111,6 @@ fun EditExerciseDialog(
                 )
 
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-
 
                     OutlinedTextField(
                         value = sets,
@@ -103,6 +121,17 @@ fun EditExerciseDialog(
                             .weight(1f)
                             .focusRequester(setTf),
                         label = { Text("Sets") },
+                        colors = TextFieldDefaults.outlinedTextFieldColors(
+                            focusedBorderColor = MaterialTheme.colorScheme.primary,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.onSurface,
+                            cursorColor = MaterialTheme.colorScheme.onSurface,
+                            focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                            focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                            unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                            focusedPlaceholderColor = MaterialTheme.colorScheme.onSurface,
+                            unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurface
+                        ),
                         keyboardOptions = KeyboardOptions(
                             imeAction = ImeAction.Next,
                             keyboardType = KeyboardType.Number
@@ -118,6 +147,17 @@ fun EditExerciseDialog(
                             .weight(1f)
                             .focusRequester(repTf),
                         label = { Text("Reps") },
+                        colors = TextFieldDefaults.outlinedTextFieldColors(
+                            focusedBorderColor = MaterialTheme.colorScheme.primary,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.onSurface,
+                            cursorColor = MaterialTheme.colorScheme.onSurface,
+                            focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                            focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                            unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                            focusedPlaceholderColor = MaterialTheme.colorScheme.onSurface,
+                            unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurface
+                        ),
                         keyboardOptions = KeyboardOptions(
                             imeAction = ImeAction.Next,
                             keyboardType = KeyboardType.Number
@@ -135,6 +175,17 @@ fun EditExerciseDialog(
                             .weight(1f)
                             .focusRequester(weightTf),
                         label = { Text("Weight") },
+                        colors = TextFieldDefaults.outlinedTextFieldColors(
+                            focusedBorderColor = MaterialTheme.colorScheme.primary,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.onSurface,
+                            cursorColor = MaterialTheme.colorScheme.onSurface,
+                            focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                            focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                            unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                            focusedPlaceholderColor = MaterialTheme.colorScheme.onSurface,
+                            unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurface
+                        ),
                         keyboardOptions = KeyboardOptions(
                             imeAction = ImeAction.Done,
                             keyboardType = KeyboardType.Number
