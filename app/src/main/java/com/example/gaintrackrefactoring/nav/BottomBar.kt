@@ -13,6 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.AddCircle
+
 
 @Composable
 fun BottomBar(mainNavController: NavHostController) {
@@ -26,8 +30,8 @@ fun BottomBar(mainNavController: NavHostController) {
 
 
         NavigationBarItem(
-            icon = { Icon(Icons.Default.FitnessCenter, contentDescription = "Workout") },
-            label = { Text("New Workout") },
+            icon = { Icon(Icons.Filled.AddCircle, contentDescription = "New Workout") },
+            label = { Text("New Workout", color = MaterialTheme.colorScheme.onPrimary)},
             selected = currentDestination?.hierarchy?.any { it.route == Workout::class.java.canonicalName } == true,
             onClick = {
                 mainNavController.navigate(Workout) {
@@ -40,8 +44,8 @@ fun BottomBar(mainNavController: NavHostController) {
         )
 
         NavigationBarItem(
-            icon = { Icon(Icons.Default.FitnessCenter, contentDescription = "Exercise") },
-            label = { Text("New Exercise") },
+            icon = { Icon(Icons.Filled.FitnessCenter, contentDescription = "New Exercise") },
+            label = { Text("New Exercise", color = MaterialTheme.colorScheme.onPrimary) },
             selected = currentDestination?.hierarchy?.any { it.route == Exercise::class.java.canonicalName } == true,
             onClick = {
                 mainNavController.navigate(Exercise) {
@@ -54,8 +58,8 @@ fun BottomBar(mainNavController: NavHostController) {
         )
 
         NavigationBarItem(
-            icon = { Icon(Icons.Default.History, contentDescription = "Log") },
-            label = { Text("Log") },
+            icon = { Icon(Icons.Filled.History, contentDescription = "Log") },
+            label = { Text("Log", color = MaterialTheme.colorScheme.onPrimary) },
             selected = currentDestination?.hierarchy?.any { it.route == Log::class.java.canonicalName } == true,
             onClick = {
                 mainNavController.navigate(Log) {
@@ -68,8 +72,8 @@ fun BottomBar(mainNavController: NavHostController) {
         )
 
         NavigationBarItem(
-            icon = { Icon(Icons.Default.ImageAspectRatio, "Settings") },
-            label = { Text("Settings") },
+            icon = { Icon(Icons.Filled.Settings, contentDescription = "Settings") },
+            label = { Text("Settings", color = MaterialTheme.colorScheme.onPrimary) },
             selected = currentDestination?.hierarchy?.any { it.route == Settings::class.java.canonicalName } == true,
             onClick = {
                 mainNavController.navigate(Settings) {
