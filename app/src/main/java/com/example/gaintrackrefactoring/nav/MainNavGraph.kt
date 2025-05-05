@@ -11,6 +11,7 @@ import com.example.gaintrackrefactoring.ui.workout.WorkoutScreen
 import com.example.gaintrackrefactoring.ui.workout.WorkoutViewModel
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.ExperimentalComposeUiApi
 import com.example.gaintrackrefactoring.data.UserPrefs
@@ -20,6 +21,7 @@ import com.example.gaintrackrefactoring.ui.log.LogScreen
 import com.example.gaintrackrefactoring.ui.log.LogViewModel
 import com.example.gaintrackrefactoring.ui.settings.SettingsScreen
 import com.example.gaintrackrefactoring.ui.settings.SettingsViewModel
+import android.widget.Toast
 
 @OptIn(ExperimentalComposeUiApi::class)
 @ExperimentalFoundationApi
@@ -27,10 +29,13 @@ import com.example.gaintrackrefactoring.ui.settings.SettingsViewModel
 fun MainNavGraph(
     mainNavController: NavHostController,
     appNavController: NavHostController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isDarkTheme: MutableState<Boolean>,
 ) {
     val context = LocalContext.current
+    isDarkTheme.value = UserPrefs.getDarkMode(context, UserPrefs.getUserId(context))
     val userId = remember { UserPrefs.getUserId(context) }
+
 
     NavHost(
         navController = mainNavController,
@@ -75,7 +80,9 @@ fun MainNavGraph(
                         }
                         launchSingleTop = true
                     }
-                }
+                    isDarkTheme.value = true
+                },
+                isDarkTheme = isDarkTheme,
             )
         }
     }

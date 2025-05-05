@@ -36,11 +36,6 @@ fun LogScreen(
             )
         }
         else{
-            Text(
-                "Workouts",
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(16.dp)
-            )
 
             Box(
                 modifier = Modifier.padding(16.dp),

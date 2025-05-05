@@ -23,6 +23,6 @@ data class Exercise(
     val name: String,
     val sets: Int,
     val reps: Int,
-    val weight: Int,
+    val weight: Double,
     val workoutId: Int  // Foreign key to the Workout
 )

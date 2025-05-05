@@ -53,7 +53,7 @@ fun ExerciseScreen(
         ) {
 
             Text(
-                "New Exercise",
+                text = "New Exercise",
                 fontSize = 36.sp,
                 modifier = Modifier
                     .padding(16.dp)

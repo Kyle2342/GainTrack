@@ -43,24 +43,23 @@ fun WorkoutCard(
                 Button(
                     onClick = {
                         onDelete(workout)
-                        showDialog = false
-                    },
+                        showDialog = false },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error,
                         contentColor = MaterialTheme.colorScheme.onError
                     )
                 ) {
-                    Text("Delete")
+                    Text(text = "Delete")
                 }
             },
             dismissButton = {
-                Button(onClick = { showDialog = false }, ) {
-                    Text("Cancel")
+                Button(onClick = { showDialog = false } ) {
+                    Text(text = "Cancel")
                 }
             },
             text = {
                 Text(
-                    "Are you sure you want to delete this workout?",
+                    text = "Are you sure you want to delete this workout?",
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onPrimary
                 )
@@ -71,7 +70,10 @@ fun WorkoutCard(
     ElevatedCard(
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = if (isWorkoutSelected(workout)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(
+            containerColor =
+            if (isWorkoutSelected(workout)) MaterialTheme.colorScheme.primary
+            else MaterialTheme.colorScheme.surface),
         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).clickable { onClick(workout) }
     ) {
         Column(
@@ -100,17 +102,23 @@ fun WorkoutCard(
             ) {
                 Button(
                     onClick = { onEdit(workout) },
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary, contentColor = MaterialTheme.colorScheme.onSecondary),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.secondary,
+                        contentColor = MaterialTheme.colorScheme.onSecondary
+                    ),
                     modifier = Modifier.padding(top = 8.dp, end = 8.dp)
                 ) {
-                    Text("Edit")
+                    Text(text = "Edit")
                 }
                 Button(
                     onClick = { showDialog = true },
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError,),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    ),
                     modifier = Modifier.padding(top = 8.dp)
                 ) {
-                    Text("Delete")
+                    Text(text = "Delete")
                 }
             }
         }

@@ -65,20 +65,15 @@ fun ExerciseCard(
     ElevatedCard(
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),
-        modifier = Modifier
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-            .fillMaxWidth()
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth()
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             // Left side: Exercise info
             Column(modifier = Modifier.weight(1f)) {
-
                 Text(
                     text = "${exercise.name} on $date" ,
                     style = MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp),
@@ -92,8 +87,6 @@ fun ExerciseCard(
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.sp),
                     color = MaterialTheme.colorScheme.onSurface
                 )
-
-
             }
             // Right side: Buttons
             Row {

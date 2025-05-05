@@ -54,9 +54,9 @@ fun WorkoutCard(
             },
             text = {
                 Text(
-                    "Are you sure you want to delete this workout?",
+                    text = "Are you sure you want to delete this workout?",
                     style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
             }
         )
@@ -74,12 +74,12 @@ fun WorkoutCard(
                 }
             },
             title = {
-                Text("Workout Summary", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onPrimary)
+                Text(text = "Workout Summary", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onPrimary)
             },
             text = {
                 Column {
                     Text(
-                        "On ${workout.date}, you trained ${workout.targetMuscle} for ${workout.lengthOfWorkout}, focusing on ${workout.styleOfTraining}.",
+                        text = "On ${workout.date}, you trained ${workout.targetMuscle} for ${workout.lengthOfWorkout}, focusing on ${workout.styleOfTraining}.",
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onPrimary,
                         )
@@ -104,7 +104,7 @@ fun WorkoutCard(
             ) {
                 Text(
                     text = workout.date,
-                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp),
                     color = MaterialTheme.colorScheme.onSurface
                 )
 
@@ -112,7 +112,7 @@ fun WorkoutCard(
 
                 Text(
                     text = workout.targetMuscle,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.sp),
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -122,7 +122,7 @@ fun WorkoutCard(
                     onClick = { onEdit(workout) },
                     modifier = Modifier.padding(end = 8.dp)
                 ) {
-                    Text("Edit")
+                    Text(text = "Edit")
                 }
 
                 Button(
@@ -132,7 +132,7 @@ fun WorkoutCard(
                         contentColor = MaterialTheme.colorScheme.onError
                     )
                 ) {
-                    Text("Delete")
+                    Text(text = "Delete")
                 }
             }
         }

@@ -12,13 +12,13 @@ interface UserDao {
     @Insert
     suspend fun insert(user: User): Long
 
-    // Get user by email
-    @Query("SELECT * FROM users WHERE email = :email LIMIT 1")
-    suspend fun getUserByEmail(email: String): User?
+    // Get user by username
+    @Query("SELECT * FROM users WHERE username = :username LIMIT 1")
+    suspend fun getUserByUsername(username: String): User?
 
-    // Authenticate user by email and password
-    @Query("SELECT * FROM users WHERE email = :email AND password = :password LIMIT 1")
-    suspend fun getUserByEmailAndPassword(email: String, password: String): User?
+    // Authenticate user by username and password
+    @Query("SELECT * FROM users WHERE username = :username AND password = :password LIMIT 1")
+    suspend fun getUserByUsernameAndPassword(username: String, password: String): User?
 
     // Delete a user
     @Delete

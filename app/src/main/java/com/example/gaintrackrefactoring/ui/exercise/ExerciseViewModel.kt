@@ -10,7 +10,6 @@ import com.example.gaintrackrefactoring.data.DatabaseProvider
 import com.example.gaintrackrefactoring.data.UserPrefs
 import com.example.gaintrackrefactoring.data.exercise.Exercise
 import com.example.gaintrackrefactoring.data.workout.Workout
-import com.example.gaintrackrefactoring.ui.workout.validTrainingStyles
 import com.example.gaintrackrefactoring.worker.NotificationHelper
 import kotlinx.coroutines.launch
 import kotlin.String
@@ -48,7 +47,7 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
     var isLoading by mutableStateOf(false)
 
     val validExercises = listOf(
-        "bench press", "incline bench press", "decline bench press", "flat bench press", "dumbbell bench press",
+        "bench", "bench press", "incline bench press", "decline bench press", "flat bench press", "dumbbell bench press",
         "incline dumbbell press", "decline dumbbell press", "smith bench press", "smith incline press", "close grip bench press",
         "spoto press", "push-up", "wide push-up", "diamond push-up", "archer push-up", "deficit push-up", "clap push-up",
         "banded push-up", "resistance push-up", "machine chest press", "pec deck", "cable chest fly", "low to high cable fly",
@@ -235,7 +234,7 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
             name = name,
             sets = sets.toInt(),
             reps = reps.toInt(),
-            weight = weight.toInt(),
+            weight = weight.toDouble(),
             workoutId = workout!!.id,
         )
         viewModelScope.launch {

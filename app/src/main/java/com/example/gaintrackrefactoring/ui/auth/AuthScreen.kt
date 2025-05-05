@@ -22,30 +22,30 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 
-//Dynamically switches between modes based on viewModel.isRegistering.
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AuthScreen(
     viewModel: AuthViewModel,
     onLoginSuccess: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val (emailTf, passwordTf) = remember { FocusRequester.createRefs() }
+    val (usernameTf, passwordTf) = remember { FocusRequester.createRefs() }
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
 
 
     LaunchedEffect(true) {
-        emailTf.requestFocus()
+        usernameTf.requestFocus()
     }
 
     Box(
         modifier = modifier
             .fillMaxSize()
             .clickable(
-                indication = null, // No ripple animation
+                indication = null,
                 interactionSource = remember { MutableInteractionSource() }
             ) {
-                focusManager.clearFocus()  // <-- This clears typing focus!
+                focusManager.clearFocus()
             }
     ) {
 
@@ -57,16 +57,27 @@ fun AuthScreen(
                 text = if (viewModel.isRegistering) "Register" else "Login",
                 fontSize = 36.sp,
                 style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(16.dp).focusRequester(emailTf)
+                modifier = Modifier.padding(16.dp).focusRequester(usernameTf)
             )
 
             OutlinedTextField(
-                value = viewModel.email,
-                onValueChange = { viewModel.email = it },
-                placeholder = { Text("Email") },
+                value = viewModel.username,
+                onValueChange = { viewModel.username = it },
+                placeholder = { Text(text = "username") },
                 singleLine = true,
-                modifier = Modifier.padding(16.dp).focusRequester(emailTf),
-                label = { Text("Email") },
+                modifier = Modifier.padding(16.dp).focusRequester(usernameTf),
+                label = { Text(text = "username") },
+                colors = TextFieldDefaults.outlinedTextFieldColors(
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.onSurface,
+                    cursorColor = MaterialTheme.colorScheme.onSurface,
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                    focusedPlaceholderColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurface
+                ),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Text),
                 keyboardActions = KeyboardActions(onNext = { passwordTf.requestFocus() })
             )
@@ -74,10 +85,21 @@ fun AuthScreen(
             OutlinedTextField(
                 value = viewModel.password,
                 onValueChange = { viewModel.password = it },
-                placeholder = { Text("Password") },
+                placeholder = { Text(text = "Password") },
                 singleLine = true,
                 modifier = Modifier.padding(16.dp).focusRequester(passwordTf),
-                label = { Text("Password") },
+                label = { Text(text = "Password") },
+                colors = TextFieldDefaults.outlinedTextFieldColors(
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.onSurface,
+                    cursorColor = MaterialTheme.colorScheme.onSurface,
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                    focusedPlaceholderColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurface
+                ),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = KeyboardType.Text),
                 keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() })
             )
@@ -91,13 +113,15 @@ fun AuthScreen(
                 },
                 modifier = Modifier.padding(8.dp)
             ) {
-                Text(if (viewModel.isRegistering) "Register" else "Login")
+                Text(if (viewModel.isRegistering) "Register"
+                else "Login"
+                )
             }
 
             TextButton(
                 onClick = {
                     viewModel.toggleMode()
-                    emailTf.requestFocus() },
+                    usernameTf.requestFocus() },
                 modifier = Modifier.padding(4.dp)
             ) {
                 Text(

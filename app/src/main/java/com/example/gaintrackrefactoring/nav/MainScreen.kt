@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -16,10 +17,11 @@ import com.example.gaintrackrefactoring.R
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
-fun MainScreen(appNavController: NavHostController) {
+fun MainScreen(
+    appNavController: NavHostController,
+    isDarkTheme: MutableState<Boolean>,
+) {
     val mainNavController = rememberNavController()
-
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -47,6 +49,11 @@ fun MainScreen(appNavController: NavHostController) {
 
         bottomBar = { BottomBar(mainNavController = mainNavController) }
     ) { pv ->
-        MainNavGraph(mainNavController = mainNavController, appNavController = appNavController, modifier = Modifier.padding(pv))
+        MainNavGraph(
+            mainNavController = mainNavController,
+            appNavController = appNavController,
+            modifier = Modifier.padding(pv),
+            isDarkTheme = isDarkTheme,
+        )
     }
 }

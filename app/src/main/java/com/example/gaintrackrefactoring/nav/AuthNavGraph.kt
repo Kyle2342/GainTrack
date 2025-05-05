@@ -20,16 +20,20 @@ import com.example.gaintrackrefactoring.data.UserPrefs
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.MutableState
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.gaintrackrefactoring.R
 
 @OptIn(ExperimentalMaterial3Api::class)
-fun NavGraphBuilder.authGraph(appNavController: NavHostController) {
+fun NavGraphBuilder.authNavGraph(appNavController: NavHostController, isDarkTheme: MutableState<Boolean>) {
 
     composable<Auth> {
         val context = LocalContext.current
+        isDarkTheme.value = UserPrefs.getDarkMode(context, UserPrefs.getUserId(context))
         val authViewModel: AuthViewModel = viewModel(viewModelStoreOwner = context as ComponentActivity)
+
+
 
         Scaffold(
             topBar = {
@@ -61,7 +65,6 @@ fun NavGraphBuilder.authGraph(appNavController: NavHostController) {
                 onLoginSuccess =
                 { userId ->
                     UserPrefs.saveUserId(context, userId)
-
                     appNavController.navigate(Main)
                     {
                         popUpTo(Auth) { inclusive = true }  // Remove all destinations up to and including the Auth screen.
