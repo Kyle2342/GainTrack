@@ -23,10 +23,8 @@ private val DarkColorScheme = darkColorScheme(
     )
 
 private val LightColorScheme = lightColorScheme(
-    //primary = GreenPrimary,         // Brightest green for highlights
-    primary = GreenSurface,
-    //secondary = GreenSurface,       // Mid-tone green for accents
-    secondary = GreenPrimary,
+    primary = GreenPrimary,         // Brightest green for highlights
+    secondary = GreenSurface,       // Mid-tone green for accents
     tertiary = GreenDark,           // Deep green for extra contrast
     onPrimary = PureBlack,
     onSecondary = PureBlack,

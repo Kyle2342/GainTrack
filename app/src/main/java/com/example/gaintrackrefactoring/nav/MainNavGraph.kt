@@ -35,11 +35,19 @@ fun MainNavGraph(
     val context = LocalContext.current
     isDarkTheme.value = UserPrefs.getDarkMode(context, UserPrefs.getUserId(context))
     val userId = remember { UserPrefs.getUserId(context) }
-
+    val defaultStart = Workout
+    val lastVisited = remember { UserPrefs.getLastVisitedScreen(context, userId) }
+    val startDestination = when (lastVisited) {
+        "Workout" -> Workout
+        "Exercise" -> Exercise
+        "Log" -> Log
+        "Settings" -> Settings
+        else -> defaultStart
+    }
 
     NavHost(
         navController = mainNavController,
-        startDestination = Workout,
+        startDestination = startDestination,
         modifier = modifier
     ) {
         composable<Workout> {

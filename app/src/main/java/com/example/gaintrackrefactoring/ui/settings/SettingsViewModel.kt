@@ -18,7 +18,6 @@ import kotlinx.coroutines.withContext
 
 class SettingsViewModel(app: Application) : AndroidViewModel(app) {
 
-
     private val currentUserId: Int
         get() = UserPrefs.getUserId(getApplication())
 
@@ -30,13 +29,6 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
 
     var notificationsEnabled by mutableStateOf(true)
 
-    init {
-        if (isUserLoggedIn()) {
-            viewModelScope.launch {
-                loadUserPreferences()
-            }
-        }
-    }
 
     suspend fun onDarkMode() {
         isLoading = true
@@ -46,6 +38,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
         isLoading = false
     }
 
+    /*
     suspend fun onNotifications() {
         isLoading = true
         withContext(Dispatchers.IO) {
@@ -53,6 +46,8 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
         }
         isLoading = false
     }
+
+     */
 
     fun isUserLoggedIn(): Boolean {
         return currentUserId != -1
@@ -62,7 +57,6 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
         isLoading = true
         withContext(Dispatchers.IO) {
             isDarkTheme = UserPrefs.getDarkMode(getApplication(), currentUserId)
-            notificationsEnabled = UserPrefs.getNotifications(getApplication(), currentUserId)
         }
         isLoading = false
     }

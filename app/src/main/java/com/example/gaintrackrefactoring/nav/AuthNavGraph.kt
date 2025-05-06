@@ -30,7 +30,7 @@ fun NavGraphBuilder.authNavGraph(appNavController: NavHostController, isDarkThem
 
     composable<Auth> {
         val context = LocalContext.current
-        isDarkTheme.value = UserPrefs.getDarkMode(context, UserPrefs.getUserId(context))
+        isDarkTheme.value = true
         val authViewModel: AuthViewModel = viewModel(viewModelStoreOwner = context as ComponentActivity)
 
 

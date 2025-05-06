@@ -47,7 +47,6 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
                     UserPrefs.saveUserId(app, userId)
                     // Set initial preferences for new user
                     UserPrefs.saveDarkMode(app, userId, true)
-                    UserPrefs.saveNotifications(app, userId, false)
                     delay(1000L)
                     isRegistering = false // When return shows sign in
                     clearFields()

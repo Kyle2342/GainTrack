@@ -28,15 +28,26 @@ fun SettingsScreen(
     val composableScope = rememberCoroutineScope()
     val lifecycleOwner = LocalLifecycleOwner.current
 
+    // Load once when the screen first composes
+    LaunchedEffect(Unit) {
+        viewModel.isLoading = true
+        viewModel.notificationsEnabled = viewModel.notificationStatus(context)
+        viewModel.loadUserPreferences()
+        viewModel.isLoading = false
+    }
+
     DisposableEffect(lifecycleOwner) {
+        viewModel.isLoading = true
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 composableScope.launch {
                     viewModel.notificationsEnabled = viewModel.notificationStatus(context)
-                    viewModel.onNotifications()
+                    viewModel.loadUserPreferences()
                 }
             }
         }
+        viewModel.isLoading = false
+
         lifecycleOwner.lifecycle.addObserver(observer)
 
         onDispose {
@@ -63,9 +74,11 @@ fun SettingsScreen(
                         checked = viewModel.isDarkTheme,
                         onCheckedChange = {
                             composableScope.launch {
+                                viewModel.isLoading = true
                                 isDarkTheme.value = it
                                 viewModel.isDarkTheme = it
                                 viewModel.onDarkMode()
+                                viewModel.isLoading = false
                             }
                         }
                     )
@@ -80,11 +93,13 @@ fun SettingsScreen(
                         checked = viewModel.notificationsEnabled,
                         onCheckedChange = {
                             composableScope.launch {
+                                viewModel.isLoading = true
                                 if (it) {
                                     showTurnOnDialog = true
                                 } else {
                                     showTurnOffDialog = true
                                 }
+                                viewModel.isLoading = false
                             }
                         }
                     )
@@ -93,8 +108,10 @@ fun SettingsScreen(
                 Button(
                     onClick = {
                         composableScope.launch {
+                            viewModel.isLoading = true
                             viewModel.onLogout()
                             onLogout()
+                            viewModel.isLoading = false
                         }
                     },
                     colors = ButtonDefaults.buttonColors(
@@ -109,8 +126,10 @@ fun SettingsScreen(
                 Button(
                     onClick = {
                         composableScope.launch {
+                            viewModel.isLoading = true
                             viewModel.onDelete()
                             onLogout()
+                            viewModel.isLoading = false
                         }
                     },
                     colors = ButtonDefaults.buttonColors(
@@ -128,20 +147,30 @@ fun SettingsScreen(
         if (showTurnOnDialog) {
             AlertDialog(
                 onDismissRequest = { showTurnOnDialog = false },
-                title = { Text("Enable Notifications") },
-                text = { Text("You'll be redirected to enable notifications in system settings.") },
+                title = { Text(text = "Enable Notifications", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onPrimary) },
+                text = { Text(text = "You'll be redirected to enable notifications in system settings.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onPrimary,) },
                 confirmButton = {
-                    TextButton(onClick = {
+                    Button(
+                        onClick = {
                         showTurnOnDialog = false
                         viewModel.openAppNotificationSettings(context)
-                    }) {
+                    },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        )
+                        ) {
                         Text("Open Settings")
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showTurnOnDialog = false }) {
-                        Text("Cancel")
-                    }
+                    Button(
+                        onClick = { showTurnOnDialog = false },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.secondary,
+                            contentColor = MaterialTheme.colorScheme.onSecondary
+                        )
+                    ) { Text("Cancel") }
                 }
             )
         }
@@ -150,20 +179,30 @@ fun SettingsScreen(
         if (showTurnOffDialog) {
             AlertDialog(
                 onDismissRequest = { showTurnOffDialog = false },
-                title = { Text("Disable Notifications") },
-                text = { Text("Do you want to turn off notifications for this app? You'll be taken to Android settings.") },
+                title = { Text(text = "Disable Notifications", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onPrimary) },
+                text = { Text(text = "Do you want to turn off notifications for this app? \nYou'll be taken to Android settings.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onPrimary,) },
                 confirmButton = {
-                    TextButton(onClick = {
-                        showTurnOffDialog = false
-                        viewModel.openAppNotificationSettings(context)
-                    }) {
+                    Button(
+                        onClick = {
+                            showTurnOffDialog = false
+                            viewModel.openAppNotificationSettings(context)
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        )
+                    ) {
                         Text("Open Settings")
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showTurnOffDialog = false }) {
-                        Text("Cancel")
-                    }
+                    Button(
+                        onClick = { showTurnOffDialog = false },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.secondary,
+                            contentColor = MaterialTheme.colorScheme.onSecondary
+                        )
+                    ) { Text("Cancel") }
                 }
             )
         }
