@@ -68,4 +68,8 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     implementation(libs.material.icons.extended)
 
+    implementation(libs.retrofit)
+    implementation(libs.converter.gson)
+    implementation(libs.gson)
+
 }

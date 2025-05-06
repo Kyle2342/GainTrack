@@ -28,9 +28,9 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
             errorMessage = null
 
             if (username.isBlank() || password.isBlank()) {
+                delay(1000L)
                 errorMessage = "Username and password are required"
                 onSuccess(null)
-                delay(1000L)
                 isLoading = false
                 return@launch
             }
