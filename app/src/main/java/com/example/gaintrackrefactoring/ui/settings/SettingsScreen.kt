@@ -25,6 +25,7 @@ fun SettingsScreen(
     val context = LocalContext.current
     var showTurnOnDialog by remember { mutableStateOf(false) }
     var showTurnOffDialog by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
     val composableScope = rememberCoroutineScope()
     val lifecycleOwner = LocalLifecycleOwner.current
 
@@ -37,7 +38,6 @@ fun SettingsScreen(
     }
 
     DisposableEffect(lifecycleOwner) {
-        viewModel.isLoading = true
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 composableScope.launch {
@@ -46,8 +46,6 @@ fun SettingsScreen(
                 }
             }
         }
-        viewModel.isLoading = false
-
         lifecycleOwner.lifecycle.addObserver(observer)
 
         onDispose {
@@ -124,14 +122,7 @@ fun SettingsScreen(
                 }
 
                 Button(
-                    onClick = {
-                        composableScope.launch {
-                            viewModel.isLoading = true
-                            viewModel.onDelete()
-                            onLogout()
-                            viewModel.isLoading = false
-                        }
-                    },
+                    onClick = { showDeleteDialog = true },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error,
                         contentColor = MaterialTheme.colorScheme.onError
@@ -203,6 +194,48 @@ fun SettingsScreen(
                             contentColor = MaterialTheme.colorScheme.onSecondary
                         )
                     ) { Text("Cancel") }
+                }
+            )
+        }
+
+        // Delete confirmation AlertDialog
+        if (showDeleteDialog) {
+            AlertDialog(
+                onDismissRequest = { showDeleteDialog = false },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            showDeleteDialog = false
+                            composableScope.launch {
+                                viewModel.onDelete()
+                                onLogout()
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError
+                        )
+                    ) {
+                        Text("Delete")
+                    }
+                },
+                dismissButton = {
+                    Button(
+                        onClick = { showDeleteDialog = false },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        )
+                    ) {
+                        Text("Cancel")
+                    }
+                },
+                text = {
+                    Text(
+                        text = "Are you sure you want to delete this account?",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
                 }
             )
         }
