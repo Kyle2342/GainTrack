@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "gaintrackrefactoring"
+rootProject.name = "gaintrack"
 include(":app")
  

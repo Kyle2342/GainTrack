@@ -8,11 +8,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.gaintrackrefactoring"
+    namespace = "com.example.gaintrack"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.gaintrackrefactoring"
+        applicationId = "com.example.gaintrack"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
