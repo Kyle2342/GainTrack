@@ -114,7 +114,7 @@ class ExerciseViewModel(app: Application) : AndroidViewModel(app) {
         "thread the needle", "sun salutation", "lizard pose", "hamstring stretch", "quad stretch", "hip flexor stretch",
         "shoulder dislocate", "thoracic rotation",
         "foam rolling", "resistance band stretch", "ankle mobility drill", "hip opener", "wall ankle dorsiflexion",
-        "shoulder wall slide", "scapular push-up", "band pull-apart", "shoulder external rotation", "shoulder internal rotation"
+        "shoulder wall slide", "scapular push-up", "band pull-apart", "shoulder external rotation", "shoulder internal rotation",
     ).map { it.lowercase() }
 
     // Initialize ViewModel by fetching workouts and exercises
