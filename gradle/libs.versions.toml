@@ -16,6 +16,9 @@ room = "2.6.1"
 retrofit = "2.9.0"
 gson = "2.10.1"
 
+kotlinSerializationPlugin = "2.0.21"
+ksp = "2.0.21-1.0.27"
+
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -48,9 +51,9 @@ gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 
 
 [plugins]
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlinSerializationPlugin" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-
-kotlin-ksp = { id = "com.google.devtools.ksp", version = "2.0.21-1.0.27" }
+kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 

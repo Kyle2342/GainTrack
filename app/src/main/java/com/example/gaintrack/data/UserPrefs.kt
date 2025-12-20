@@ -21,6 +21,7 @@
 package com.example.gaintrack.data
 
 import android.content.Context
+import android.content.SharedPreferences
 
 // Singleton object for managing user preferences via SharedPreferences
 // Provides a centralized utility for persisting user state
@@ -34,10 +35,12 @@ object UserPrefs {
     // Prefix for notifications preference keys, appended with user ID
     private const val NOTIFICATIONS_KEY_PREFIX = "notifications_"
 
-    // Retrieve SharedPreferences instance for the given context
-    // Ensures access to the app’s preference storage
-    private fun prefs(context: Context) =
-        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private const val LAST_SCREEN_KEY_PREFIX = "last_screen_user_"
+
+    // Opens (or creates if it doesn’t exist) the app’s private SharedPreferences file
+    private fun prefs(context: Context): SharedPreferences {
+        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    }
 
     // Save the user ID to SharedPreferences
     // Persists the logged-in user’s ID for session management
@@ -54,9 +57,7 @@ object UserPrefs {
     // Clear the user ID from SharedPreferences
     // Used during logout to reset login state
     fun clearUserId(context: Context) {
-        prefs(context).edit()
-            .remove(KEY_USER_ID)
-            .apply()
+        prefs(context).edit().remove(KEY_USER_ID).apply()
     }
 
     // Save dark mode preference for a specific user
